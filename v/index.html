@@ -21,6 +21,9 @@
   button { background: #2f6fdf; color: #fff; border-color: #2f6fdf; cursor: pointer; }
   button:disabled { opacity: .6; cursor: wait; }
   #msg { min-height: 1.4em; color: #f88; }
+  #felejt { display: none; background: none; border: 0; color: #9ab; font-size: 15px; padding: 0; cursor: pointer; text-decoration: underline; }
+  body.megvan #pw { display: none; }
+  body.megvan #felejt { display: block; }
   /* A vetített kép: az egész képernyő, keret és címsor nélkül. */
   #kep { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #000; display: none; }
   body.vetit form { display: none; }
@@ -36,6 +39,7 @@
   <input id="pw" type="password" placeholder="Jelszó" aria-label="Jelszó" autofocus>
   <button id="go" type="submit">Megnyitás</button>
   <div id="msg" role="status"></div>
+  <button id="felejt" type="button">Másik jelszó</button>
 </form>
 <iframe id="kep" title="Vetítés" allow="autoplay; fullscreen"></iframe>
 <button id="tk" type="button">Teljes képernyő</button>
@@ -54,6 +58,22 @@ async function open(pw) {
   return new TextDecoder().decode(plain);
 }
 
+// A jelszót ez a böngésző megjegyzi (localStorage), így legközelebb csak a gombot kell
+// megnyomni. A gombnyomás marad: teljes képernyőt a böngésző csak kattintásra enged.
+const TAROLT = 'vetites-jelszo';
+const pwMezo = document.getElementById('pw');
+if (localStorage.getItem(TAROLT)) {
+  pwMezo.value = localStorage.getItem(TAROLT);
+  document.body.classList.add('megvan');
+  document.getElementById('go').focus();
+}
+document.getElementById('felejt').addEventListener('click', () => {
+  localStorage.removeItem(TAROLT);
+  pwMezo.value = '';
+  document.body.classList.remove('megvan');
+  pwMezo.focus();
+});
+
 document.addEventListener('fullscreenchange', () =>
   document.body.classList.toggle('teljes', !!document.fullscreenElement));
 document.getElementById('tk').addEventListener('click', () =>
@@ -67,11 +87,18 @@ document.getElementById('f').addEventListener('submit', async e => {
   const tk = document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }).catch(() => {});
   try {
     const link = await open(pw.value);
+    localStorage.setItem(TAROLT, pw.value);
     document.getElementById('kep').src = link;
     document.body.classList.add('vetit');
   } catch {
     await tk;
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    if (document.body.classList.contains('megvan')) {
+      // A megjegyzett jelszó már nem jó (pl. megváltozott): újra kell írni.
+      localStorage.removeItem(TAROLT);
+      document.body.classList.remove('megvan');
+      pw.value = '';
+    }
     msg.textContent = 'Hibás jelszó.';
     pw.select();
     go.disabled = false;
