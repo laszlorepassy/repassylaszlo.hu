@@ -21,6 +21,13 @@
   button { background: #2f6fdf; color: #fff; border-color: #2f6fdf; cursor: pointer; }
   button:disabled { opacity: .6; cursor: wait; }
   #msg { min-height: 1.4em; color: #f88; }
+  /* A vetített kép: az egész képernyő, keret és címsor nélkül. */
+  #kep { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #000; display: none; }
+  body.vetit form { display: none; }
+  body.vetit #kep { display: block; }
+  /* Tartalék gomb, ha a böngésző nem váltott (vagy kiléptünk) teljes képernyőből. */
+  #tk { position: fixed; top: 10px; right: 10px; z-index: 2; display: none; padding: 8px 12px; font-size: 16px; opacity: .85; }
+  body.vetit:not(.teljes) #tk { display: block; }
 </style>
 </head>
 <body>
@@ -30,8 +37,10 @@
   <button id="go" type="submit">Megnyitás</button>
   <div id="msg" role="status"></div>
 </form>
+<iframe id="kep" title="Vetítés" allow="autoplay; fullscreen"></iframe>
+<button id="tk" type="button">Teljes képernyő</button>
 <script>
-const DATA = {"salt":"qGMHFmDjXvZzqu/r9HuT/g==","iv":"BLqDKmW4ORMsjJDs","it":600000,"ct":"Z2l8YNjeAZmEGY+9NzeU0+CkK6TXKAyNCdX5aoF6knkTXqhIqSc0+tD6dCXjRNDWG0a+ZSbjQq1q6TMvJ5KOC6kCaLrp/rHzEADpNEWUWfb/p/wMSBrOX7iiKFqaeCAnZPFTcfAfS4aU7/j4kyGMjgqEbCKYLokRaY7WXWdN5hbsioY="};
+const DATA = {"salt":"7VLvHxRx/S1c/3ThQtkC5A==","iv":"e0R6GPeXFx1GK4Wg","it":600000,"ct":"dKNR5h9v5VVv9q3/nQe08R25CnXXaJtmoSs+CggrtLJNgOVGrmtwaVNLDsHOGIeV/WconeKXQw0HFDM+chWTvIkpGdW9b7YLxrtBhxsEd94i+hnEaZZifrYtgESNeVMROBRmKpFT4jaLg37G8gb7lzTgd+aA3pN71qhmzGZm0Uh1Bws="};
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 // Kisbetű, ékezetek nélkül: angol billentyűzeten is beírható.
 const norm = s => s.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
@@ -45,13 +54,24 @@ async function open(pw) {
   return new TextDecoder().decode(plain);
 }
 
+document.addEventListener('fullscreenchange', () =>
+  document.body.classList.toggle('teljes', !!document.fullscreenElement));
+document.getElementById('tk').addEventListener('click', () =>
+  document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }).catch(() => {}));
+
 document.getElementById('f').addEventListener('submit', async e => {
   e.preventDefault();
   const go = document.getElementById('go'), msg = document.getElementById('msg'), pw = document.getElementById('pw');
   go.disabled = true; msg.textContent = '';
+  // Teljes képernyő azonnal, még a gombnyomáson belül (a böngésző csak kattintásra engedi).
+  const tk = document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }).catch(() => {});
   try {
-    location.replace(await open(pw.value));
+    const link = await open(pw.value);
+    document.getElementById('kep').src = link;
+    document.body.classList.add('vetit');
   } catch {
+    await tk;
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
     msg.textContent = 'Hibás jelszó.';
     pw.select();
     go.disabled = false;
