@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Kombinatorika, halmazok, gráfok – fogalmak</title>
+<title>Kombinatorika, halmazok, gráfok, logika – fogalmak</title>
 <style>
 :root {
   --bg: #ffffff;
@@ -108,7 +108,7 @@ footer ul { padding-left: 22px; }
 </div>
 
 <header>
-  <h1>Kombinatorika, halmazok, gráfok – fogalmak</h1>
+  <h1>Kombinatorika, halmazok, gráfok, logika – fogalmak</h1>
   <p>Kattintson egy kérdésre: lenyílik a válasz (definíció a tankönyv szövegével, példa, ábra, és ahol van, link a hozzá tartozó animációra, amely új lapon nyílik). Előbb próbálja meg fejben megfogalmazni a választ, csak utána nyissa le! A „Tudom” jelölés csak az Ön böngészőjében marad meg.</p>
   <div class="toolbar">
     <span class="progress" id="progress">Tudom: 0 / 0</span>
@@ -551,7 +551,7 @@ footer ul { padding-left: 22px; }
 
 <!-- ===================== TOVÁBBI ===================== -->
 <section class="topic" id="tovabbi">
-<h2>Descartes-szorzat, intervallum</h2>
+<h2>Descartes-szorzat, intervallum, abszolút érték</h2>
 
 <div class="item" id="descartes"><details><summary>Mi két halmaz Descartes-szorzata?</summary><div class="ans">
   <div class="def"><p>Azoknak a rendezett pároknak a halmaza, amelyeknek az első komponense az A-nak, második komponense pedig a B-nek eleme, az A és B halmazok Descartes-szorzata (direkt szorzata).</p>
@@ -571,6 +571,241 @@ footer ul { padding-left: 22px; }
   <p class="ex">Az intervallumok számhalmazok, ezért uniójuk, metszetük, különbségük értelmezhető. Például: [2; 7] \ {5} = [2; 5[ ∪ ]5; 7].</p>
   <p class="src">Matematika 9., 9. lecke, Elmélet, 33. o.</p>
 </div></details></div>
+<div class="item" id="abszolut-ertek"><details><summary>Mi egy szám abszolút értéke? Mit jelent a számegyenesen?</summary><div class="ans">
+  <div class="def"><p class="formula">|a| = a, ha a ≥ 0; és |a| = −a, ha a &lt; 0.</p>
+  <p>Egy szám abszolút értéke a szám távolsága a 0-tól a számegyenesen, ezért sosem negatív.</p>
+  <p>Két szám különbségének abszolút értéke a két szám távolsága a számegyenesen.</p></div>
+  <p class="ex"><b>Példa:</b> |3 − 5| = 2, |3 − (−5)| = 8. A „−a” nem feltétlenül negatív: ha a = −7, akkor |−7| = −(−7) = 7.</p>
+  <p class="ex"><b>Példa:</b> azok a számok, amelyek abszolút értéke kisebb 3-nál: ]−3; 3[; amelyek abszolút értéke nem nagyobb 2-nél: [−2; 2]. A számegyenesen a teli pont azt jelenti, hogy a végpont a halmazhoz tartozik, az üres karika azt, hogy nem.</p>
+  <p class="src">Matematika 9., 9. lecke, Elmélet és 1. kidolgozott feladat, 32. o.</p>
+</div></details></div>
+
+<div class="item" id="tures"><details><summary>Mi a tűrés? Hogyan adjuk meg egyenlőtlenséggel és abszolút értékkel?</summary><div class="ans">
+  <div class="def"><p><b>Tűrés:</b> az előírt értéktől való megengedett legnagyobb eltérés.</p>
+  <p>Ha az előírt érték k, a tűrés d (d &gt; 0), a valódi érték x, akkor a „k ± d” felirat jelentése:</p>
+  <p class="formula">|x − k| ≤ d &nbsp;⇔&nbsp; k − d ≤ x ≤ k + d &nbsp;⇔&nbsp; x ∈ [k − d; k + d]</p>
+  <p>vagyis x távolsága az előírt értéktől legfeljebb a tűrés. A megengedett értékek zárt intervallumot alkotnak.</p></div>
+  <p class="ex"><b>Példa:</b> 100 g ± 2 g esetén a zacskó tömegének a 100 grammtól való eltérése legfeljebb 2 gramm lehet: |x − 100| ≤ 2, vagyis x ∈ [98; 102].</p>
+  <p class="src">Matematika 12. (OH-MAT12TA), 36. lecke, 4. feladat, 85. o. (a definíció); Matematika 9., 9. lecke, 2. kidolgozott feladat, 33. o. (a példa).</p>
+</div></details></div>
+</section>
+
+<!-- ===================== PONTHALMAZOK ===================== -->
+<section class="topic" id="ponthalmazok">
+<h2>Ponthalmazok</h2>
+
+<div class="item" id="rendezett-par"><details><summary>Mi a rendezett pár? Hogyan lesz a síkból R × R?</summary><div class="ans">
+  <div class="def"><p>A rendezett párban számít a sorrend: (x, y) első komponense x, második komponense y; (2, 5) ≠ (5, 2). Ezért általában A × B ≠ B × A.</p>
+  <p>A sík pontjai a derékszögű (Descartes-féle) koordináta-rendszerben a valós számokból álló rendezett párokkal adhatók meg: a sík pontjai az R × R Descartes-szorzat elemeinek felelnek meg.</p></div>
+  <p class="src">Függvénytáblázatok, 10. o.; Matematika 9. (OH-MAT09TB), 7. lecke, A derékszögű koordináta-rendszer, 51. o.</p>
+</div></details></div>
+
+<div class="item" id="nevezetes-ponthalmazok"><details><summary>Melyek a nevezetes ponthalmazok a síkban és a térben?</summary><div class="ans">
+  <div class="def"><p>Ponthalmaz: azoknak a pontoknak a halmaza, amelyek egy adott feltételnek eleget tesznek.</p></div>
+  <table>
+    <tr><th>A pontok feltétele</th><th>Síkban</th><th>Térben</th></tr>
+    <tr><td>az O ponttól r távolságra vannak</td><td>O középpontú, r sugarú kör</td><td>O középpontú, r sugarú gömb(felület)</td></tr>
+    <tr><td>az O ponttól legfeljebb r távolságra vannak</td><td>körlemez</td><td>gömbtest</td></tr>
+    <tr><td>az e egyenestől d távolságra vannak</td><td>e-vel párhuzamos egyenespár</td><td>e tengelyű, d sugarú hengerfelület</td></tr>
+    <tr><td>az A és B ponttól egyenlő távolságra vannak</td><td>az AB szakasz felezőmerőlegese</td><td>az AB szakaszt merőlegesen felező sík</td></tr>
+    <tr><td>két párhuzamos egyenestől egyenlő távolságra vannak</td><td>a két egyenes középpárhuzamosa</td><td>a középpárhuzamosra illeszkedő, a két egyenes síkjára merőleges sík</td></tr>
+    <tr><td>két metsző egyenestől egyenlő távolságra vannak</td><td>a két szögfelező egyenes</td><td>a szögfelezőkre illeszkedő, a két egyenes síkjára merőleges két sík</td></tr>
+  </table>
+  <p class="ex"><b>Halmazjelöléssel:</b> K = {P ∈ S | OP = r} a kör, f = {P ∈ S | PA = PB} a felezőmerőleges (S a sík). Két r₁ &lt; r₂ sugarú, közös középpontú kör közti rész (a határokkal): körgyűrű.</p>
+  <p class="ex">A két szögfelező merőleges egymásra: az egyik az egyik szöget, a másik a mellékszögét felezi, a két félszög összege 180° : 2 = 90°.</p>
+  <p class="src">Matematika 9. (OH-MAT09TB), 8. lecke, Nevezetes ponthalmazok, 53–55. o.</p>
+</div></details></div>
+
+<div class="item" id="feltetel-ponthalmaz"><details><summary>Hogyan kapcsolódik az „és”, a „vagy” a ponthalmazokhoz?</summary><div class="ans">
+  <div class="def"><p>Ha egy pontnak egyszerre több feltételnek kell megfelelnie („és”), a feltételekhez tartozó ponthalmazok <b>metszetét</b> keressük; ha legalább az egyiknek („vagy”), az <b>unióját</b>.</p></div>
+  <p class="ex"><b>Példa:</b> az A és B ponttól egyenlő távolságra, és a C ponttól 3 cm-re lévő pontok: az AB felezőmerőlegesének és a C középpontú, 3 cm sugarú körnek a közös pontjai (0, 1 vagy 2 pont). A szerkesztési feladatok nagy része így két nevezetes ponthalmaz metszetére vezethető vissza.</p>
+  <p class="src">Matematika 9. (OH-MAT09TB), 7–8. lecke, 47–57. o.</p>
+</div></details></div>
+
+<div class="item" id="euklideszi"><details><summary>Mi az euklideszi szerkesztés?</summary><div class="ans">
+  <div class="def"><p>Euklideszi szerkesztés az, amelyben csak két eszközt használunk:</p>
+  <ul>
+    <li><b>körzőt:</b> adott középpontú, adott ponton átmenő (vagy már megszerkesztett szakasznyi sugarú) kört rajzolhatunk;</li>
+    <li><b>egyélű, jelöletlen vonalzót:</b> két adott ponton át egyenest húzhatunk (mérni nem lehet vele).</li>
+  </ul>
+  <p>Új pontot csak két egyenes, egy egyenes és egy kör, vagy két kör metszéspontjaként kapunk: a keresett pont két ponthalmaz metszetében van.</p></div>
+  <p class="ex"><b>Szakaszfelező merőleges:</b> A és B körül ugyanakkora, AB felénél nagyobb sugarú kört rajzolunk; a két metszéspont egyenlő távol van A-tól és B-től, a rajtuk átmenő egyenes a felezőmerőleges.</p>
+  <p class="ex">Három ókori feladatról bebizonyították, hogy euklideszi módon nem oldható meg: a kocka megkettőzése, a szögharmadolás és a kör négyszögesítése.</p>
+  <p class="src">Eukleidész: Elemek; Gyűjtemény a matematika emelt szintű oktatásához 11–12. (OH-MAT1112BE), 47. lecke.</p>
+</div></details></div>
+
+<div class="item" id="kupszeletek"><details><summary>Hogyan adható meg ponthalmazként a parabola, az ellipszis és a hiperbola?</summary><div class="ans">
+  <table>
+    <tr><th>Görbe</th><th>A sík azon pontjainak halmaza, amelyek …</th></tr>
+    <tr><td>parabola</td><td>egy adott F ponttól (fókusz) és egy adott v egyenestől (vezéregyenes) egyenlő távolságra vannak</td></tr>
+    <tr><td>ellipszis</td><td>két adott ponttól (F₁, F₂ fókuszok) mért távolságuk összege állandó (és nagyobb, mint F₁F₂)</td></tr>
+    <tr><td>hiperbola</td><td>két adott ponttól (F₁, F₂ fókuszok) mért távolságuk különbségének abszolút értéke állandó (kisebb, mint F₁F₂, de nem 0)</td></tr>
+  </table>
+  <p class="ex">A nevük onnan jön, hogy egy kúpot síkkal elmetszve ezek a görbék keletkeznek (kúpszeletek). Az ellipszist a <b>kertészmódszerrel</b> rajzolhatjuk meg: két cöveket leszúrunk (a fókuszok), egy náluk hosszabb kötél két végét hozzájuk kötjük, és a kötelet egy bottal kifeszítve körbemegyünk.</p>
+  <p class="ex"><b>Példa:</b> a parabola fókusza F(0; 1), vezéregyenese az y = −1 egyenes. A (2; 1) pont F-től 2, v-től 2 távolságra van, tehát rajta van a parabolán; a (2; 2) pont F-től √5 ≈ 2,24, v-től 3 távolságra, tehát nincs rajta.</p>
+  <p class="src">Matematika 11. (OH-MAT11TB), A parabola, 259. o.; Gyűjtemény a matematika emelt szintű oktatásához 11–12. (OH-MAT1112BE), Kúpszeletek (olvasmány), 211–212. o.</p>
+</div></details></div>
+</section>
+
+<!-- ===================== LOGIKA ===================== -->
+<section class="topic" id="logika">
+<h2>Logika</h2>
+
+<div class="item" id="kijelentes"><details><summary>Mi a kijelentés (állítás), és mi a logikai értéke?</summary><div class="ans">
+  <div class="def"><p><b>Kijelentés</b> (állítás) az a kijelentő mondat, amelyről egyértelműen eldönthető, hogy igaz vagy hamis. Ez a <b>logikai értéke</b>: igaz (i) vagy hamis (h). Harmadik lehetőség nincs.</p></div>
+  <p class="ex"><b>Példa:</b> „A 7 prímszám.” kijelentés, igaz. „Minden prímszám páratlan.” kijelentés, hamis (a 2 páros prím). „Hány óra van?” nem kijelentés (kérdés). „x &gt; 3” nem kijelentés, amíg x-et nem adjuk meg.</p>
+  <p class="src">Matematika 11. (OH-MAT11TA), 46. lecke, Elmélet, 136. o.</p>
+</div></details></div>
+
+<div class="item" id="nyitott-mondat"><details><summary>Mi a nyitott mondat, az alaphalmaz és az igazsághalmaz?</summary><div class="ans">
+  <div class="def"><p><b>Nyitott mondat:</b> változót tartalmazó mondat, pl. A(x): „x páros”. Önmagában se nem igaz, se nem hamis; ha x helyére számot írunk, kijelentés lesz belőle.</p>
+  <p><b>Alaphalmaz:</b> ezek közül az elemek közül helyettesíthetünk. <b>Igazsághalmaz:</b> az alaphalmaz azon elemei, amelyekre a nyitott mondat igaz.</p></div>
+  <p class="ex"><b>Példa:</b> H = {1; 2; …; 20}, A(x): „x páros”. A(4) igaz, A(7) hamis; az igazsághalmaz {2; 4; …; 20}.</p>
+  <p class="src">Matematika 9. (OH-MAT09TA), I. kötet, Ráadás: Alaphalmaz, értelmezési tartomány, megoldáshalmaz, Elmélet, 111. o.</p>
+</div></details></div>
+
+<div class="item" id="tagadas"><details><summary>Mi egy kijelentés tagadása (negációja)?</summary><div class="ans">
+  <div class="def"><p><b>Tagadás (negáció), ¬A</b> („nem A”, „nem igaz, hogy A”): akkor igaz, ha A hamis, és akkor hamis, ha A igaz.</p>
+  <p>Kétszeres tagadás: ¬(¬A) logikai értéke ugyanaz, mint A-é.</p></div>
+  <table>
+    <tr><th>A</th><th>¬A</th></tr>
+    <tr><td>i</td><td>h</td></tr>
+    <tr><td>h</td><td>i</td></tr>
+  </table>
+  <p class="ex">Ellenőrzés: a tagadásnak pontosan akkor kell igaznak lennie, amikor az eredeti állítás hamis.</p>
+  <p class="src">Matematika 11. (OH-MAT11TA), 46. lecke, Elmélet: Logikai műveletek I., 137. o.</p>
+</div></details></div>
+
+<div class="item" id="konjunkcio-diszjunkcio"><details><summary>Mi a konjunkció („és”) és a diszjunkció („vagy”)?</summary><div class="ans">
+  <div class="def"><p><b>„És” (konjunkció), A ∧ B:</b> akkor igaz, ha mindkét kijelentés igaz.</p>
+  <p><b>„Vagy” (diszjunkció), A ∨ B:</b> akkor igaz, ha legalább az egyik kijelentés igaz. A matematikai „vagy” megengedő: akkor is igaz, ha mindkét tag igaz.</p></div>
+  <table>
+    <tr><th>A</th><th>B</th><th>A ∧ B</th><th>A ∨ B</th></tr>
+    <tr><td>i</td><td>i</td><td>i</td><td>i</td></tr>
+    <tr><td>i</td><td>h</td><td>h</td><td>i</td></tr>
+    <tr><td>h</td><td>i</td><td>h</td><td>i</td></tr>
+    <tr><td>h</td><td>h</td><td>h</td><td>h</td></tr>
+  </table>
+  <p class="ex"><b>Példa:</b> A: „A 12 osztható 4-gyel.” (i), B: „A 12 prímszám.” (h). A ∧ B hamis, A ∨ B igaz.</p>
+  <p class="src">Matematika 11. (OH-MAT11TA), 46. lecke, Elmélet: Logikai műveletek I., 137. o.</p>
+</div></details></div>
+
+<div class="item" id="kizaro-vagy"><details><summary>Mi a kizáró vagy („vagy-vagy”)?</summary><div class="ans">
+  <div class="def"><p><b>Kizáró vagy („vagy A, vagy B”):</b> akkor igaz, ha a két kijelentés közül pontosan az egyik igaz.</p></div>
+  <table>
+    <tr><th>A</th><th>B</th><th>A vagy B (megengedő)</th><th>vagy A, vagy B (kizáró)</th></tr>
+    <tr><td>i</td><td>i</td><td>i</td><td>h</td></tr>
+    <tr><td>i</td><td>h</td><td>i</td><td>i</td></tr>
+    <tr><td>h</td><td>i</td><td>i</td><td>i</td></tr>
+    <tr><td>h</td><td>h</td><td>h</td><td>h</td></tr>
+  </table>
+  <p class="ex"><b>Példa:</b> „Vagy a 7 páratlan szám, vagy az 1 prímszám.” igaz (csak az első tag igaz); „Vagy a 12 osztható 3-mal, vagy a 2 prímszám.” hamis (mindkettő igaz).</p>
+  <p class="src">Matematika 11. (OH-MAT11TA), 46. lecke, Elmélet: Logikai műveletek I., 137. o.</p>
+</div></details></div>
+
+<div class="item" id="implikacio"><details><summary>Mi az implikáció („ha…, akkor”)? Mikor hamis?</summary><div class="ans">
+  <div class="def"><p><b>Implikáció, A → B („ha A, akkor B”):</b> csak akkor hamis, ha az előtag (A) igaz és az utótag (B) hamis; minden más esetben igaz.</p>
+  <p>Egy „ha…, akkor” állítás hamis, ha van <b>ellenpélda</b>: olyan eset, amikor az előtag igaz, az utótag hamis.</p></div>
+  <table>
+    <tr><th>A (előtag)</th><th>B (utótag)</th><th>ha A, akkor B</th></tr>
+    <tr><td>i</td><td>i</td><td>i</td></tr>
+    <tr><td>i</td><td>h</td><td>h</td></tr>
+    <tr><td>h</td><td>i</td><td>i</td></tr>
+    <tr><td>h</td><td>h</td><td>i</td></tr>
+  </table>
+  <p class="ex"><b>Példa:</b> „Ha ez az autó egy Ferrari, akkor Olaszországban gyártották.” igaz; „Ha ez az autó egy Ferrari, akkor Magyarországon gyártották.” hamis. A hamis előtagú implikáció igaz: „Ha holnap esik, viszek esernyőt.” Ha nem esik, akármit csinálok, nem szegtem meg az ígéretemet.</p>
+  <p class="src">Matematika 11. (OH-MAT11TA), 46. lecke, Elmélet: Logikai műveletek II., 138. o.</p>
+</div></details></div>
+
+<div class="item" id="ekvivalencia"><details><summary>Mi az ekvivalencia („akkor és csak akkor”)?</summary><div class="ans">
+  <div class="def"><p><b>Ekvivalencia, A ↔ B („A akkor és csak akkor, ha B”):</b> akkor igaz, ha a két kijelentés logikai értéke megegyezik.</p></div>
+  <table>
+    <tr><th>A</th><th>B</th><th>A akkor és csak akkor, ha B</th></tr>
+    <tr><td>i</td><td>i</td><td>i</td></tr>
+    <tr><td>i</td><td>h</td><td>h</td></tr>
+    <tr><td>h</td><td>i</td><td>h</td></tr>
+    <tr><td>h</td><td>h</td><td>i</td></tr>
+  </table>
+  <p class="ex"><b>Példa:</b> „Egy autó akkor és csak akkor Ferrari, ha Olaszországban gyártották.” hamis, mert lehet más márkájú is.</p>
+  <p class="src">Matematika 11. (OH-MAT11TA), 46. lecke, Elmélet: Logikai műveletek II., 138. o.</p>
+</div></details></div>
+
+<div class="item" id="logika-halmaz"><details><summary>Milyen kapcsolat van a logikai műveletek és a halmazműveletek között?</summary><div class="ans">
+  <div class="def"><p>Az „és”-sel összekötött nyitott mondat ott igaz, ahol mindkettő igaz: a két igazsághalmaz <b>metszetén</b>; a „vagy”-gyal összekötött ott, ahol legalább az egyik: az <b>unión</b>; a tagadás ott, ahol az eredeti hamis: a <b>komplementeren</b>.</p></div>
+  <table>
+    <tr><th>Logika</th><th>Halmaz</th></tr>
+    <tr><td>¬A („nem”)</td><td>komplementer</td></tr>
+    <tr><td>A ∧ B („és”)</td><td>metszet, A ∩ B</td></tr>
+    <tr><td>A ∨ B („vagy”)</td><td>unió, A ∪ B</td></tr>
+  </table>
+  <p class="ex"><b>Példa:</b> H = {1; 2; …; 20}, A(x): „x páros”, B(x): „x osztható 3-mal”. A ∧ B igazsághalmaza {6; 12; 18}; A ∨ B igazsághalmazának elemszáma a szitaformulával 10 + 6 − 3 = 13.</p>
+  <p class="src">Matematika 11. (OH-MAT11TA), 46. lecke, Megjegyzések, 137. o.</p>
+</div></details></div>
+
+<div class="item" id="de-morgan-logika"><details><summary>Hogyan tagadjuk az „és”-t és a „vagy”-ot (De Morgan-azonosságok)?</summary><div class="ans">
+  <div class="def"><p>Minden A és B kijelentésre:</p>
+  <p class="formula">¬(A ∧ B) logikai értéke ugyanaz, mint ¬A ∨ ¬B-é;<br>¬(A ∨ B) logikai értéke ugyanaz, mint ¬A ∧ ¬B-é.</p>
+  <p>Igazságtáblázattal bizonyítható: a két oldal oszlopa soronként megegyezik. A halmazos alak (komplementerekkel) a Venn-diagramról olvasható le.</p></div>
+  <p class="ex"><b>Példa:</b> „Ma esik az eső és fúj a szél.” tagadása: „Ma nem esik az eső, vagy nem fúj a szél.” „Pisti vagy Kati eljön a buliba.” tagadása: „Pisti nem jön el, és Kati sem jön el.”</p>
+  <p class="src">Gyűjtemény a matematika emelt szintű oktatásához 9–12. (OH-MAT912AE), 94. lecke, 241. o.</p>
+  <p class="anim-link"><a href="#de-morgan">▶ A halmazos alak: Mit mondanak ki a de Morgan-azonosságok?</a></p>
+</div></details></div>
+
+<div class="item" id="ketvaltozos-muveletek"><details><summary>Hány kétváltozós logikai művelet van?</summary><div class="ans">
+  <div class="def"><p>Két kijelentés logikai értékére 4 eset van (ii, ih, hi, hh). Egy igazságtáblázat-oszlop négy sorának mindegyikébe i vagy h kerülhet, egymástól függetlenül: 2 · 2 · 2 · 2 = 2⁴ = <b>16-féle</b> oszlop, vagyis 16-féle kétváltozós logikai művelet van. Mind a 16 felírható a ¬, ∧ és ∨ segítségével.</p></div>
+  <p class="ex"><b>Példa:</b> a kizáró vagy: (A ∨ B) ∧ (¬A ∨ ¬B).</p>
+  <p class="src">Gyűjtemény a matematika emelt szintű oktatásához 9–12. (OH-MAT912AE), 97. lecke, 247. o.</p>
+</div></details></div>
+
+<div class="item" id="minden-van-olyan"><details><summary>Mit jelent a „minden” és a „van olyan” állítás, és hogyan tagadjuk őket?</summary><div class="ans">
+  <div class="def"><p><b>Univerzális (általános érvényű) állítás:</b> „minden”, „bármely”. Tagadása: <b>van olyan</b>, amelyre nem érvényes.</p>
+  <p><b>Egzisztenciális (létezést kimondó) állítás:</b> „van olyan”, „létezik”. Tagadása: <b>minden</b> olyan, amelyre nem érvényes.</p></div>
+  <p class="ex"><b>Példa:</b> „Minden kétjegyű prímszám páratlan.” (igaz); tagadása: „Van olyan kétjegyű prímszám, ami nem páratlan.” (hamis). „Van olyan prímszám, ami páros.” (igaz: a 2); tagadása: „Minden prímszám páratlan.” (hamis).</p>
+  <p class="ex">Tipikus hiba: „Minden prímszám páratlan” tagadása nem „Minden prímszám páros”, hanem „Van olyan prímszám, amely páros”.</p>
+  <p class="src">Matematika 11. (OH-MAT11TA), 46. lecke, Elmélet: Minden / Van olyan, 137. o.</p>
+</div></details></div>
+</section>
+
+<!-- ===================== BIZONYÍTÁS ===================== -->
+<section class="topic" id="bizonyitas">
+<h2>Következtetés, bizonyítás</h2>
+
+<div class="item" id="direkt-bizonyitas"><details><summary>Mi a direkt bizonyítás?</summary><div class="ans">
+  <div class="def"><p>A direkt bizonyítás igaz állításokból (definíciókból, korábban bizonyított tételekből) indul, és helyes következtetésekkel jut el a bizonyítandó állításig: ha A igaz és A ⇒ B igaz, akkor B is igaz; ez láncolható: A ⇒ B ⇒ C ⇒ …</p></div>
+  <p class="ex"><b>Példa:</b> két páratlan szám összege páros. A két szám 2k + 1 és 2m + 1 (k, m egész). Összegük 2k + 2m + 2 = 2 · (k + m + 1), és k + m + 1 egész, tehát az összeg páros.</p>
+  <p class="src">Gyűjtemény a matematika emelt szintű oktatásához 9–12. (OH-MAT912AE), 98. lecke, 248. o.</p>
+</div></details></div>
+
+<div class="item" id="szukseges-elegseges"><details><summary>Mit jelent a szükséges és az elégséges feltétel?</summary><div class="ans">
+  <div class="def"><p>Ha az A ⇒ B implikáció igaz, akkor:</p>
+  <ul>
+    <li><b>A elégséges feltétele B-nek:</b> ha A teljesül, ebből már következik B;</li>
+    <li><b>B szükséges feltétele A-nak:</b> B nélkül A nem teljesülhet.</li>
+  </ul>
+  <p>Ha A ⇒ B és B ⇒ A is igaz (A ⇔ B), akkor A <b>szükséges és elégséges</b> feltétele B-nek.</p></div>
+  <p class="ex"><b>Példa:</b> „Ha egy szám osztható 4-gyel, akkor páros.” A 4-gyel oszthatóság elégséges, de nem szükséges feltétele a párosságnak (ellenpélda: 6); a párosság szükséges, de nem elégséges feltétele a 4-gyel oszthatóságnak. „Egy szám akkor és csak akkor osztható 6-tal, ha osztható 2-vel és 3-mal”: szükséges és elégséges feltétel.</p>
+  <p class="ex">Halmazokkal: a 4-gyel osztható számok halmaza része a páros számok halmazának. Az elégséges feltétel a kisebb halmaz, a szükséges a nagyobb; a szükséges és elégséges feltételnél a két halmaz egyenlő.</p>
+  <p class="src">Gyűjtemény a matematika emelt szintű oktatásához 9–12. (OH-MAT912AE), 98. lecke, 248–250. o.</p>
+</div></details></div>
+
+<div class="item" id="megforditas"><details><summary>Mi egy állítás megfordítása?</summary><div class="ans">
+  <div class="def"><p>Az A ⇒ B állítás <b>megfordítása</b> a B ⇒ A állítás: az előtag és az utótag helyet cserél. A megfordítás nem következik az eredetiből, külön kell bizonyítani, vagy ellenpéldával cáfolni.</p>
+  <p>Ha az állítás és a megfordítása is igaz, a kettő együtt „akkor és csak akkor” (⇔) alakban mondható ki.</p></div>
+  <p class="ex"><b>Példa:</b> „Ha egy szám osztható 4-gyel, akkor páros.” igaz; megfordítása, „Ha egy szám páros, akkor osztható 4-gyel.” hamis (ellenpélda: 6). A Pitagorasz-tétel megfordítása igaz: ha egy háromszögben a² + b² = c², akkor a háromszög derékszögű.</p>
+  <p class="src">Matematika 11. (OH-MAT11TA), 46. lecke, Elmélet: Állítás és megfordítása, 138. o.; Gyűjtemény a matematika emelt szintű oktatásához 9–12. (OH-MAT912AE), 99. lecke.</p>
+</div></details></div>
+
+<div class="item" id="indirekt-bizonyitas"><details><summary>Mi az indirekt bizonyítás? Mik a lépései?</summary><div class="ans">
+  <div class="def"><p>Egy állítás és a tagadása közül pontosan az egyik igaz. Ezért ha az állítás tagadásából helyes lépésekkel ellentmondásra jutunk, a tagadás hamis, tehát az eredeti állítás igaz.</p>
+  <ol>
+    <li>Feltesszük, hogy az állítás tagadása igaz („Tegyük fel, hogy …”).</li>
+    <li>Helyes következtetéseket vonunk le, ismert tételeket használunk.</li>
+    <li>Ellentmondásra jutunk (egy ismert igazsággal vagy a feltevéssel).</li>
+    <li>Tehát a feltevés hamis, az eredeti állítás igaz.</li>
+  </ol></div>
+  <p class="ex"><b>Példa:</b> a √2 nem racionális szám. Tegyük fel, hogy √2 = p/q, ahol p/q már nem egyszerűsíthető tört. Négyzetre emelve 2q² = p², tehát p² páros, így p is páros: p = 2r. Ekkor 2q² = 4r², q² = 2r², tehát q is páros. Ez ellentmond annak, hogy p/q nem egyszerűsíthető; így √2 nem racionális.</p>
+  <p class="src">Gyűjtemény a matematika emelt szintű oktatásához 9–12. (OH-MAT912AE), 99. lecke, Indirekt bizonyítás, 251–253. o.</p>
+</div></details></div>
 </section>
 
 </main>
@@ -581,7 +816,9 @@ footer ul { padding-left: 22px; }
   <ul>
     <li>Matematika 9. tankönyv, I. kötet (OH-MAT09TA_I), 1–9. lecke, 6–33. o., és a hozzá tartozó megoldókönyv.</li>
     <li>Függvénytáblázatok – Matematikai, fizikai, kémiai, biológiai összefüggések (OH-FGV912GY), 10–20. o.</li>
-    <li>Gyűjtemény a matematika emelt szintű oktatásához 9–12. (OH-MAT912AE), 29–32., 96. és 100. lecke.</li>
+    <li>Gyűjtemény a matematika emelt szintű oktatásához 9–12. (OH-MAT912AE), 29–32., 94., 96–100. lecke.</li>
+    <li>Matematika 9. tankönyv (OH-MAT09TB), 7–8. lecke, 47–57. o.; Matematika 11. (OH-MAT11TA), 46. lecke, 136–139. o.; Matematika 11. (OH-MAT11TB), A parabola; Matematika 12. (OH-MAT12TA), 36. lecke.</li>
+    <li>Gyűjtemény a matematika emelt szintű oktatásához 11–12. (OH-MAT1112BE), 47. lecke és Kúpszeletek (olvasmány).</li>
   </ul>
   <p>Az animációs linkek a <a href="https://repassylaszlo.hu/animaciok" target="_blank" rel="noopener">repassylaszlo.hu/animaciok</a> oldal megfelelő fejezetére visznek.</p>
 </footer>
