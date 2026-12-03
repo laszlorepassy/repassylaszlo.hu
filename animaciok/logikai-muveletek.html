@@ -21,7 +21,7 @@ h1 { font-size: 2rem; display: flex; align-items: center; gap: 18px; flex-wrap: 
 section { margin-top: 34px; scroll-margin-top: 8px; }
 h2 { font-size: 1.6rem; }
 
-.sec-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.sec-head { position: sticky; top: 0; z-index: 5; background: #fff; padding: 6px 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 .pager { pointer-events: auto; display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--line);
   border-radius: 999px; padding: 5px 9px; }
 .pager button { font: inherit; font-weight: 600; height: 42px; padding: 0 16px; font-size: 1rem; border-radius: 999px;
@@ -56,6 +56,10 @@ table.tt .hid { opacity: 0; }
 table.tt td.r1 { color: var(--t); font-weight: 700; }
 table.tt td.r0 { color: var(--f); font-weight: 700; }
 
+.twrap { overflow-x: auto; }
+.sources { margin-top: 48px; font-size: 1rem; color: var(--muted); }
+.sources h2 { font-size: 1.3rem; color: var(--fg); margin-bottom: 6px; }
+.sources li { margin-left: 22px; }
 .def { font-size: 1.15rem; margin-top: 28px; padding: 10px 18px; border-left: 4px solid #8b5cf6; background: #f5f3ff;
   border-radius: 0 6px 6px 0; transition: opacity 1s; }
 .def.hid { opacity: 0; }
@@ -75,6 +79,11 @@ table.tt td.r0 { color: var(--f); font-weight: 700; }
 </h1>
 <nav class="toc" id="toc"></nav>
 <main id="main"></main>
+<section class="sources"><h2>Források</h2><ul>
+  <li>Matematika 11. tankönyv (OH-MAT11TA), 46. lecke: Oszthatóság és logika, 137–139. oldal</li>
+  <li>Matematika 10. tankönyv (OH-MAT10TB), 62. lecke: Kétváltozós logikai műveletek I., 303. oldal</li>
+  <li>Matematika 12. tankönyv (OH-MAT12TB), 2. lecke: A matematikai logika alkalmazásai, 19. és 22. oldal</li>
+</ul></section>
 
 <script>
 const $ = (id) => document.getElementById(id);
@@ -92,7 +101,8 @@ let mode = 'dog';
 const SECTIONS = [
 { id: 'negacio', title: 'Negáció', type: 'neg',
   quote: ['„nem” művelet, vagyis tagadás (negáció): igaz, ha az eredeti állítás hamis, hamis, ha az eredeti állítás igaz',
-          'Például: A 6 páros szám. (igaz) tagadása: (hamis) Nem igaz, hogy a 6 páros szám. A 6 nem páros szám. A 6 páratlan szám.'],
+          'Például: A 6 páros szám. (igaz) tagadása: (hamis) Nem igaz, hogy a 6 páros szám. A 6 nem páros szám. A 6 páratlan szám.',
+          'Az 1 prímszám. (hamis) tagadása: (igaz) Nem igaz, hogy az 1 prímszám. Az 1 nem prímszám.'],
   cite: TA11 + '137. oldal)',
   dog: { sA: 'Szotyi éhes.', sN: 'Szotyi nem éhes.',
     intro: 'Az állítás tagadása az ellenkezőjét mondja.',
@@ -107,7 +117,7 @@ const SECTIONS = [
 
 { id: 'konjunkcio', title: 'Konjunkció', type: 'bin', sym: '∧', f: (a, b) => a && b,
   quote: ['„és” művelet (konjunkció): igaz, ha mindkét kijelentés igaz, minden más esetben hamis',
-          'Például: A 7 páratlan szám és a 6 páros szám. (igaz) A 7 páratlan szám és az 1 prímszám. (hamis)'],
+          'Például: A 7 páratlan szám és a 6 páros szám. (igaz) A 7 páratlan szám és az 1 prímszám. (hamis) A 6 páratlan szám és az 1 prímszám. (hamis)'],
   cite: TA11 + '137. oldal)',
   dog: { sA: 'Szotyi leül.', sB: 'Szotyi pacsit ad.', sAB: 'Szotyi leül és pacsit ad.',
     intro: 'Bence szabálya: jutalomfalat akkor jár, ha Szotyi leül és pacsit ad, máskor nem.',
@@ -126,7 +136,7 @@ const SECTIONS = [
 
 { id: 'diszjunkcio', title: 'Diszjunkció', type: 'bin', sym: '∨', f: (a, b) => a || b,
   quote: ['„vagy” művelet, megengedő vagy (diszjunkció): igaz, ha legalább az egyik kijelentés igaz, más esetben hamis',
-          'Például: A 12 osztható 3-mal vagy a 2 prímszám. (igaz) A 6 páratlan szám vagy az 1 prímszám. (hamis)'],
+          'Például: A 12 osztható 3-mal vagy a 2 prímszám. (igaz) A 7 páratlan szám vagy az 1 prímszám. (igaz) A 6 páratlan szám vagy az 1 prímszám. (hamis)'],
   cite: TA11 + '137. oldal)',
   dog: { sA: 'Csönget a postás.', sB: 'Macska megy el az ablak alatt.', sAB: 'Csönget a postás, vagy macska megy el az ablak alatt.',
     intro: 'Szotyi akkor ugat, ha csönget a postás, vagy macska megy el az ablak alatt; máskor csendben van.',
@@ -145,7 +155,7 @@ const SECTIONS = [
 
 { id: 'kizaro-vagy', title: 'Kizáró vagy', type: 'bin', sym: '⊕', f: (a, b) => a !== b,
   quote: ['„vagy-vagy” művelet, azaz kizáró vagy: igaz, ha a két kijelentés közül kizárólag (pontosan) az egyik igaz, más esetben hamis',
-          'Például: Vagy a 7 páratlan szám, vagy az 1 prímszám. (igaz) Vagy a 12 osztható 3-mal, vagy a 2 prímszám. (hamis)'],
+          'Például: Vagy a 7 páratlan szám, vagy az 1 prímszám. (igaz) Vagy a 6 páratlan szám, vagy az 1 prímszám. (hamis) Vagy a 12 osztható 3-mal, vagy a 2 prímszám. (hamis)'],
   cite: TA11 + '137. oldal)',
   quote2: 'A kizáró vagy (antivalencia, angolul „XOR”) kétváltozós logikai művelet akkor igaz, ha a benne szereplő két tag logikai értéke különböző. Jelölése: P ⊕ Q (P kizáró vagy Q).',
   cite2: '(Matematika 10. tankönyv, OH-MAT10TB, 62. lecke, 303. oldal)',
@@ -166,6 +176,7 @@ const SECTIONS = [
 
 { id: 'implikacio', title: 'Implikáció', type: 'bin', sym: '⇒', f: (a, b) => !a || b,
   quote: ['„ha…, akkor” művelet, következtetés; (implikáció): hamis, ha az előtag igaz és az utótag hamis, minden más esetben igaz',
+          'Például: Ha ez az autó egy Ferrari, akkor Olaszországban gyártották. (igaz) Ha ez az autó egy Ferrari, akkor Magyarországon gyártották. (hamis) Ha ez az autó egy Suzuki, akkor Olaszországban gyártották. (igaz, mivel nem Suzuki) Ha ez az autó egy Suzuki, akkor Magyarországon gyártották. (igaz, mivel nem Suzuki)',
           'Egy „ha…, akkor” típusú állítás hamis, ha létezik ellenpélda: van olyan eset, amikor az előtag igaz és az utótag hamis (így a következtetés nem teljesül).'],
   cite: TA11 + '138. oldal)',
   dog: { sA: 'Süt a nap.', sB: 'Hajni elviszi Szotyit sétálni.', sAB: 'Ha süt a nap, akkor Hajni elviszi Szotyit sétálni.',
@@ -185,7 +196,7 @@ const SECTIONS = [
 
 { id: 'ekvivalencia', title: 'Ekvivalencia', type: 'bin', sym: '⇔', f: (a, b) => a === b,
   quote: ['„akkor és csak akkor” művelet (ekvivalencia): akkor igaz, ha a két kijelentés (előtag és utótag) logikai értéke megegyezik, más esetekben hamis',
-          'Például: Egy autó akkor és csak akkor Ferrari, ha az olasz Ferrari-gyárban gyártották. (igaz)'],
+          'Például: Egy autó akkor és csak akkor Ferrari, ha az olasz Ferrari-gyárban gyártották. (igaz) Egy autó akkor és csak akkor Ferrari, ha Olaszországban gyártották. (hamis, mert lehet más márkájú is)'],
   cite: TA11 + '138. oldal)',
   dog: { sA: 'Bence hazaér.', sB: 'Szotyi csóválja a farkát.', sAB: 'Szotyi akkor és csak akkor csóválja a farkát, ha Bence hazaér.',
     intro: 'Hajni azt mondja: „Szotyi akkor és csak akkor csóválja a farkát, ha Bence hazaér.”',
@@ -248,41 +259,44 @@ const SECTIONS = [
 { id: 'elegseges-szukseges', title: 'Szükséges feltétel, elégséges feltétel', type: 'cond', sym: '⇒',
   quote: ['Tegyük fel, hogy egy A ⇒ B feltételes állítás igaz. Ekkor azt mondjuk, hogy A-nak szükséges feltétele B, illetve A elégséges feltétele B-nek. (Az elnevezések értelemszerűek: A-nak szükséges következménye B, illetve ha A igaz, akkor ez elegendő feltétel ahhoz, hogy B is teljesüljön.)'],
   cite: '(Matematika 12. tankönyv, OH-MAT12TB, 2. lecke, 22. oldal)',
-  dog: { head: 'Állat', sA: 'X tacskó.', sB: 'X kutya.', sAB: 'Ha X tacskó, akkor X kutya.',
+  quote2: 'Egy „ha A, akkor B” típusú állítás megfordításán a „ha B, akkor A” állítást értjük, vagyis felcseréljük a feltételt és a következményt. […] Egy igaz állítás megfordítása nem biztos, hogy igaz.',
+  cite2: TA11 + '139. oldal)',
+  dog: { head: 'Állat', sA: 'X tacskó.', sB: 'X kutya.', sAB: 'Ha X tacskó, akkor X kutya.', sBA: 'Ha X kutya, akkor X tacskó.',
     intro: 'Minden tacskó kutya, ezért A ⇒ B igaz. Nézzük meg Szotyi három szomszédja esetében!',
     items: [['Morzsi', 1, 1, 'Morzsi tacskó, tehát kutya.'],
             ['Bodri', 0, 1, 'Bodri nem tacskó (puli), de kutya.'],
             ['Cirmi', 0, 0, 'Cirmi nem tacskó és nem kutya (macska).']],
-    end: 'A ⇒ B igaz, mert minden tacskó kutya. Ezért:<br>A elégséges feltétele B-nek: ha X tacskó, ebből már tudjuk, hogy kutya.<br>B szükséges feltétele A-nak: ami nem kutya, az nem lehet tacskó (Cirmi).<br>B ⇒ A hamis: Bodri kutya, de nem tacskó.' },
-  phil: { head: 'Személy', sA: 'X athéni polgár.', sB: 'X görög.', sAB: 'Ha X athéni polgár, akkor X görög.',
+    end: 'A ⇒ B igaz, mert minden tacskó kutya. Ezért:<br>A elégséges feltétele B-nek: ha X tacskó, ebből már tudjuk, hogy kutya.<br>B szükséges feltétele A-nak: ami nem kutya, az nem lehet tacskó (Cirmi).<br>Olyan állat nincs, amelyik tacskó, de nem kutya.<br>A megfordítás, B ⇒ A hamis: Bodri kutya, de nem tacskó. Ezért B nem elégséges feltétele A-nak, és A nem szükséges feltétele B-nek.' },
+  phil: { head: 'Személy', sA: 'X athéni polgár.', sB: 'X görög.', sAB: 'Ha X athéni polgár, akkor X görög.', sBA: 'Ha X görög, akkor X athéni polgár.',
     intro: 'Athén görög város, ezért aki athéni polgár, az görög: A ⇒ B igaz. Nézzük meg három ember esetében!',
     items: [['Szókratész', 1, 1, 'Szókratész athéni polgár és görög.'],
             ['Leonidász', 0, 1, 'Leonidász nem athéni polgár (spártai), de görög.'],
             ['Konfuciusz', 0, 0, 'Konfuciusz nem athéni polgár és nem görög.']],
-    end: 'A ⇒ B igaz, mert minden athéni polgár görög. Ezért:<br>A elégséges feltétele B-nek: ha X athéni polgár, ebből már tudjuk, hogy görög.<br>B szükséges feltétele A-nak: aki nem görög, az nem lehet athéni polgár (Konfuciusz).<br>B ⇒ A hamis: Leonidász görög, de nem athéni polgár.' } },
+    end: 'A ⇒ B igaz, mert minden athéni polgár görög. Ezért:<br>A elégséges feltétele B-nek: ha X athéni polgár, ebből már tudjuk, hogy görög.<br>B szükséges feltétele A-nak: aki nem görög, az nem lehet athéni polgár (Konfuciusz).<br>Olyan ember nincs, aki athéni polgár, de nem görög.<br>A megfordítás, B ⇒ A hamis: Leonidász görög, de nem athéni polgár. Ezért B nem elégséges feltétele A-nak, és A nem szükséges feltétele B-nek.' } },
 
 { id: 'szukseges-es-elegseges', title: 'Szükséges és elégséges feltétel', type: 'cond', sym: '⇔',
-  quote: ['Ha A ⇒ B és B ⇒ A is igaz, akkor azt mondjuk, hogy A szükséges és elégséges feltétele B-nek. […] (A reláció szimmetrikus: ekkor B is szükséges és elégséges feltétele A-nak.) Ekkor A és B ún. ekvivalens állítások, s ezt A ⇔ B módon jelöljük.'],
+  quote: ['Ha A ⇒ B és B ⇒ A is igaz, akkor azt mondjuk, hogy A szükséges és elégséges feltétele B-nek. Az elnevezést az indokolja, hogy ha A ⇒ B teljesül, akkor az A állítás csak akkor lehet igaz, ha B igaz, tehát az A állítás igaz voltának szükséges feltétele a B igaz volta. (A reláció szimmetrikus: ekkor B is szükséges és elégséges feltétele A-nak.) Ekkor A és B ún. ekvivalens állítások, s ezt A ⇔ B módon jelöljük.',
+          'Az ekvivalens állítások fontos tulajdonsága, hogy logikai értékük megegyezik: vagy mindkét állítás igaz, vagy mindkettő hamis.'],
   cite: '(Matematika 12. tankönyv, OH-MAT12TB, 2. lecke, 22. oldal)',
-  dog: { head: 'Állat', sA: 'X kölyökkutya.', sB: 'X egyévesnél fiatalabb kutya.', sAB: 'X akkor és csak akkor kölyökkutya, ha X egyévesnél fiatalabb kutya.',
+  dog: { head: 'Állat', sA: 'X kölyökkutya.', sB: 'X egyévesnél fiatalabb kutya.', sAB: 'X akkor és csak akkor kölyökkutya, ha X egyévesnél fiatalabb kutya.', sAtoB: 'Ha X kölyökkutya, akkor X egyévesnél fiatalabb kutya.', sBA: 'Ha X egyévesnél fiatalabb kutya, akkor X kölyökkutya.',
     intro: 'Kölyökkutyának az egyévesnél fiatalabb kutyát nevezzük. Ezért A ⇒ B és B ⇒ A is igaz. Nézzük meg Szotyi három szomszédja esetében!',
     items: [['Morzsi', 1, 1, 'Morzsi kölyökkutya: négyhónapos kutya.'],
             ['Bodri', 0, 0, 'Bodri nem kölyökkutya: ötéves kutya.'],
             ['Cirmi', 0, 0, 'Cirmi nem kölyökkutya: háromhónapos, de macska.']],
-    end: 'A ⇔ B igaz, mert a kölyökkutya éppen az egyévesnél fiatalabb kutya. Ezért:<br>A elégséges feltétele B-nek (A ⇒ B): ha X kölyökkutya, ebből már tudjuk, hogy egyévesnél fiatalabb kutya.<br>A szükséges feltétele B-nek (B ⇒ A): ami nem kölyökkutya, az nem lehet egyévesnél fiatalabb kutya (Bodri, Cirmi).<br>Tehát A szükséges és elégséges feltétele B-nek.' },
-  phil: { head: 'Személy', sA: 'X görög filozófus.', sB: 'X beléphet a filozófusklubba.', sAB: 'X akkor és csak akkor léphet be a filozófusklubba, ha X görög filozófus.',
+    end: 'A ⇔ B igaz, mert a kölyökkutya éppen az egyévesnél fiatalabb kutya. Ezért:<br>A elégséges feltétele B-nek (A ⇒ B): ha X kölyökkutya, ebből már tudjuk, hogy egyévesnél fiatalabb kutya.<br>A szükséges feltétele B-nek (B ⇒ A): ami nem kölyökkutya, az nem lehet egyévesnél fiatalabb kutya (Bodri, Cirmi).<br>Olyan állat nincs, amelyre A és B közül csak az egyik igaz, ezért mindhárom sorban A ⇔ B igaz.<br>Tehát A szükséges és elégséges feltétele B-nek.' },
+  phil: { head: 'Személy', sA: 'X görög filozófus.', sB: 'X beléphet a filozófusklubba.', sAB: 'X akkor és csak akkor léphet be a filozófusklubba, ha X görög filozófus.', sAtoB: 'Ha X görög filozófus, akkor X beléphet a filozófusklubba.', sBA: 'Ha X beléphet a filozófusklubba, akkor X görög filozófus.',
     intro: 'Az athéni filozófusklub szabálya: az léphet be, aki görög filozófus, és csak az. Tehát A ⇒ B és B ⇒ A is igaz. Nézzük meg négy ember esetében!',
     items: [['Arisztotelész', 1, 1, 'Arisztotelész görög filozófus. (Beléphet.)'],
             ['Konfuciusz', 0, 0, 'Konfuciusz filozófus, de nem görög. (Nem léphet be.)'],
             ['Leonidász', 0, 0, 'Leonidász görög, de nem filozófus. (Nem léphet be.)'],
             ['Napóleon', 0, 0, 'Napóleon nem görög és nem filozófus. (Nem léphet be.)']],
-    end: 'A ⇔ B igaz a klub szabálya miatt. Ezért:<br>A elégséges feltétele B-nek (A ⇒ B): aki görög filozófus, az beléphet.<br>A szükséges feltétele B-nek (B ⇒ A): aki nem görög filozófus, az nem léphet be (Konfuciusz, Leonidász, Napóleon).<br>Tehát A szükséges és elégséges feltétele B-nek.' } }
+    end: 'A ⇔ B igaz a klub szabálya miatt. Ezért:<br>A elégséges feltétele B-nek (A ⇒ B): aki görög filozófus, az beléphet.<br>A szükséges feltétele B-nek (B ⇒ A): aki nem görög filozófus, az nem léphet be (Konfuciusz, Leonidász, Napóleon).<br>Olyan ember nincs, akire A és B közül csak az egyik igaz, ezért mindegyik sorban A ⇔ B igaz.<br>Tehát A szükséges és elégséges feltétele B-nek.' } }
 ];
 
 /* ---------- DOM felépítése ---------- */
 const BIN_ROWS = [[0, 0], [1, 0], [0, 1], [1, 1]];
 function quoteHTML(s) {
-  let h = '<blockquote class="def hid"><p>' + s.quote.join('<br>') + '<br><span class="cite">' + s.cite + '</span></p>';
+  let h = '<blockquote class="def"><p>' + s.quote.join('<br>') + '<br><span class="cite">' + s.cite + '</span></p>';
   if (s.quote2) h += '<p>' + s.quote2 + '<br><span class="cite">' + s.cite2 + '</span></p>';
   return h + '</blockquote>';
 }
@@ -292,13 +306,15 @@ function build(s) {
   let head;
   if (s.type === 'bin') head = '<th class="vA">A</th><th class="vB">B</th><th class="sep">' + A + ' ' + op(s.sym) + ' ' + B + '</th>';
   else if (s.type === 'neg') head = '<th class="vA">A</th><th class="sep">' + op('¬') + A + '</th>';
-  else if (s.type === 'cond') head = '<th class="qh"></th><th class="sep vA">A</th><th class="vB">B</th>';
+  else if (s.type === 'cond') head = '<th class="qh"></th><th class="sep vA">A</th><th class="vB">B</th>' +
+    '<th class="sep">' + A + ' ' + op('⇒') + ' ' + B + '</th><th class="sep">' + B + ' ' + op('⇒') + ' ' + A + '</th>' +
+    (s.sym === '⇔' ? '<th class="sep">' + A + ' ' + op('⇔') + ' ' + B + '</th>' : '');
   else head = '<th class="qh"></th><th class="sep qp"></th>';
   sec.innerHTML = '<div class="sec-head"><h2>' + s.title + '</h2>' +
     '<div class="pager"><button class="prev">◀ Vissza</button><span class="counter"></span>' +
     '<button class="next">Előre ▶</button><button class="reset">↺ Előlről</button></div></div>' +
     '<p class="legend"></p>' +
-    '<table class="tt"><thead><tr>' + head + '<th class="sep ex">Mi történik?</th></tr></thead><tbody></tbody></table>' +
+    '<div class="twrap"><table class="tt"><thead><tr>' + head + '<th class="sep ex">Mi történik?</th></tr></thead><tbody></tbody></table></div>' +
     quoteHTML(s);
   $('main').appendChild(sec);
   $('toc').insertAdjacentHTML('beforeend', '<a href="#' + s.id + '">' + s.title + '</a>');
@@ -329,11 +345,16 @@ function render(s) {
     rows = [0, 1].map((a, k) => '<tr' + (k === r ? ' class="cur"' : '') + '><td>' + val(a) + '</td>' +
       res(!a, shown(k)) + exCell(d.rows[k], shown(k)) + '</tr>');
   } else if (s.type === 'cond') {
-    legend = A + ': ' + d.sA + sep + B + ': ' + d.sB + sep + A + ' ' + op(s.sym) + ' ' + B + ': ' + d.sAB;
+    legend = A + ': ' + d.sA + sep + B + ': ' + d.sB + '<br>' +
+      A + ' ' + op('⇒') + ' ' + B + ': ' + (s.sym === '⇔' ? d.sAtoB : d.sAB) + '<br>' +
+      B + ' ' + op('⇒') + ' ' + A + ': ' + d.sBA +
+      (s.sym === '⇔' ? '<br>' + A + ' ' + op('⇔') + ' ' + B + ': ' + d.sAB : '');
     s.q('.qh').textContent = d.head;
     const v = (x, sh) => '<td class="' + (sh ? '' : 'hid') + '">' + val(x) + '</td>';
     rows = d.items.map(([name, a, b, t], k) => '<tr' + (k === r ? ' class="cur"' : '') + '><td class="name">' + name + '</td>' +
-      '<td class="sep' + (shown(k) ? '' : ' hid') + '">' + val(a) + '</td>' + v(b, shown(k)) + exCell(t, shown(k)) + '</tr>');
+      '<td class="sep' + (shown(k) ? '' : ' hid') + '">' + val(a) + '</td>' + v(b, shown(k)) +
+      res(!a || b, shown(k)) + res(!b || a, shown(k)) + (s.sym === '⇔' ? res(a === b, shown(k)) : '') +
+      exCell(t, shown(k)) + '</tr>');
   } else {
     legend = d.stmt + sep + '<span class="op">' + d.formal + '</span>';
     s.q('.qh').textContent = d.head;
@@ -344,7 +365,6 @@ function render(s) {
   }
   s.q('.legend').innerHTML = legend + '<br><span class="intro">' + (last ? d.end : d.intro) + '</span>';
   s.q('tbody').innerHTML = rows.join('');
-  s.q('.def').classList.toggle('hid', !last);
 }
 function go(s, k) {
   const n = nSteps(s);
