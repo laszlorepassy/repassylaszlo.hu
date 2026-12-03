@@ -249,7 +249,40 @@ const SECTIONS = [
             ['Szókratész', 0, 'Szókratész nem matematikus. (hamis)'],
             ['Püthagorasz', 1, 'Püthagorasz matematikus is. (igaz: találtunk egy ilyet)']],
     rest: ['Platón', 'Arisztotelész'],
-    end: 'Találtunk egy ilyen filozófust, ezért az állítás igaz. Elég egyetlen példa.' } }
+    end: 'Találtunk egy ilyen filozófust, ezért az állítás igaz. Elég egyetlen példa.' } },
+{ id: 'elegseges-szukseges', title: 'Szükséges feltétel, elégséges feltétel', type: 'cond', sym: '⇒',
+  quote: ['Tegyük fel, hogy egy A ⇒ B feltételes állítás igaz. Ekkor azt mondjuk, hogy A-nak szükséges feltétele B, illetve A elégséges feltétele B-nek. (Az elnevezések értelemszerűek: A-nak szükséges következménye B, illetve ha A igaz, akkor ez elegendő feltétel ahhoz, hogy B is teljesüljön.)'],
+  cite: '(Matematika 12. tankönyv, OH-MAT12TB, 2. lecke, 22. oldal)',
+  dog: { head: 'Nap', sA: 'Szotyi kap jutalomfalatot.', sB: 'Szotyi leült.', sAB: 'Ha Szotyi kap jutalomfalatot, akkor leült.',
+    intro: 'Bence csak akkor ad jutalomfalatot, ha Szotyi leül és pacsit ad. Nézzük meg, mi történt három napon!',
+    items: [['hétfő', 1, 1, 'Szotyi leül és pacsit ad. (Kap jutalomfalatot.)'],
+            ['kedd', 0, 1, 'Szotyi leül, de nem ad pacsit. (Nem kap jutalomfalatot.)'],
+            ['szerda', 0, 0, 'Szotyi nem ül le. (Nem kap jutalomfalatot.)']],
+    end: 'Nincs olyan nap, amikor Szotyi jutalomfalatot kap, de nem ült le, ezért A ⇒ B igaz: a jutalomfalat elégséges feltétele annak, hogy Szotyi leült, a leülés pedig szükséges feltétele a jutalomfalatnak. Kedden Szotyi leült, mégsem kapott falatot: a leülés nem elégséges feltétel.' },
+  phil: { head: 'Személy', sA: 'X athéni filozófus.', sB: 'X görög.', sAB: 'Ha X athéni filozófus, akkor görög.',
+    intro: 'Nézzük meg három emberre!',
+    items: [['Szókratész', 1, 1, 'Szókratész athéni filozófus, és görög.'],
+            ['Leonidász', 0, 1, 'Leonidász görög, de nem athéni filozófus.'],
+            ['Konfuciusz', 0, 0, 'Konfuciusz nem athéni filozófus, és nem görög.']],
+    end: 'Nincs olyan ember, aki athéni filozófus, de nem görög, ezért A ⇒ B igaz: athéni filozófusnak lenni elégséges feltétele annak, hogy valaki görög; görögnek lenni szükséges feltétele annak, hogy valaki athéni filozófus legyen. Leonidász görög, de nem athéni filozófus: a görögség nem elégséges feltétel.' } },
+
+{ id: 'szukseges-es-elegseges', title: 'Szükséges és elégséges feltétel', type: 'cond', sym: '⇔',
+  quote: ['Ha A ⇒ B és B ⇒ A is igaz, akkor azt mondjuk, hogy A szükséges és elégséges feltétele B-nek. […] (A reláció szimmetrikus: ekkor B is szükséges és elégséges feltétele A-nak.) Ekkor A és B ún. ekvivalens állítások, s ezt A ⇔ B módon jelöljük.'],
+  cite: '(Matematika 12. tankönyv, OH-MAT12TB, 2. lecke, 22. oldal)',
+  dog: { head: 'Nap', sA: 'Szotyi kap jutalomfalatot.', sB: 'Szotyi leül és pacsit ad.', sAB: 'Szotyi akkor és csak akkor kap jutalomfalatot, ha leül és pacsit ad.',
+    intro: 'Bence szabálya: jutalomfalat akkor jár, ha Szotyi leül és pacsit ad, és csak akkor. Nézzük meg, mi történt négy napon!',
+    items: [['hétfő', 1, 1, 'Szotyi leül és pacsit ad. (Kap jutalomfalatot.)'],
+            ['kedd', 0, 0, 'Szotyi leül, de nem ad pacsit. (Nem kap jutalomfalatot.)'],
+            ['szerda', 0, 0, 'Szotyi pacsit ad, de nem ül le. (Nem kap jutalomfalatot.)'],
+            ['csütörtök', 0, 0, 'Szotyi nem ül le, és nem ad pacsit. (Nem kap jutalomfalatot.)']],
+    end: 'A és B minden napon egyszerre igaz vagy egyszerre hamis: A ⇒ B és B ⇒ A is igaz. A „leül és pacsit ad” szükséges és elégséges feltétele a jutalomfalatnak.' },
+  phil: { head: 'Személy', sA: 'X beléphet a filozófusklubba.', sB: 'X görög filozófus.', sAB: 'X akkor és csak akkor léphet be a filozófusklubba, ha görög filozófus.',
+    intro: 'Az athéni filozófusklub szabálya: az léphet be, aki görög filozófus, és csak az. Nézzük meg négy emberre!',
+    items: [['Arisztotelész', 1, 1, 'Arisztotelész görög filozófus. (Beléphet.)'],
+            ['Konfuciusz', 0, 0, 'Konfuciusz filozófus, de nem görög. (Nem léphet be.)'],
+            ['Leonidász', 0, 0, 'Leonidász görög, de nem filozófus. (Nem léphet be.)'],
+            ['Napóleon', 0, 0, 'Napóleon nem görög, és nem filozófus. (Nem léphet be.)']],
+    end: 'A és B mindenkire egyszerre igaz vagy egyszerre hamis: A ⇒ B és B ⇒ A is igaz. A görög filozófusság szükséges és elégséges feltétele annak, hogy valaki beléphessen a klubba.' } }
 ];
 
 /* ---------- DOM felépítése ---------- */
@@ -265,6 +298,7 @@ function build(s) {
   let head;
   if (s.type === 'bin') head = '<th class="vA">A</th><th class="vB">B</th><th class="sep">' + A + ' ' + op(s.sym) + ' ' + B + '</th>';
   else if (s.type === 'neg') head = '<th class="vA">A</th><th class="sep">' + op('¬') + A + '</th>';
+  else if (s.type === 'cond') head = '<th class="qh"></th><th class="sep vA">A</th><th class="vB">B</th>';
   else head = '<th class="qh"></th><th class="sep qp"></th>';
   sec.innerHTML = '<div class="sec-head"><h2>' + s.title + '</h2>' +
     '<div class="pager"><button class="prev">◀ Vissza</button><span class="counter"></span>' +
@@ -300,6 +334,12 @@ function render(s) {
     legend = A + ': ' + d.sA + sep + op('¬') + A + ': ' + d.sN;
     rows = [0, 1].map((a, k) => '<tr' + (k === r ? ' class="cur"' : '') + '><td>' + val(a) + '</td>' +
       res(!a, shown(k)) + exCell(d.rows[k], shown(k)) + '</tr>');
+  } else if (s.type === 'cond') {
+    legend = A + ': ' + d.sA + sep + B + ': ' + d.sB + sep + A + ' ' + op(s.sym) + ' ' + B + ': ' + d.sAB;
+    s.q('.qh').textContent = d.head;
+    const v = (x, sh) => '<td class="' + (sh ? '' : 'hid') + '">' + val(x) + '</td>';
+    rows = d.items.map(([name, a, b, t], k) => '<tr' + (k === r ? ' class="cur"' : '') + '><td class="name">' + name + '</td>' +
+      '<td class="sep' + (shown(k) ? '' : ' hid') + '">' + val(a) + '</td>' + v(b, shown(k)) + exCell(t, shown(k)) + '</tr>');
   } else {
     legend = d.stmt + sep + '<span class="op">' + d.formal + '</span>';
     s.q('.qh').textContent = d.head;
