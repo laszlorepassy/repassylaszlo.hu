@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Logikai műveletek</title>
+<style>
+:root { color-scheme: light; --fg: #1f2937; --muted: #6b7280; --line: #d1d5db; --accent: #15803d;
+  --t: #15803d; --f: #b91c1c; --colA: #0e8a94; --colB: #d0202e; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 20px; }
+body { font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #fff; color: var(--fg);
+  line-height: 1.5; padding: 20px 28px 60px; max-width: 1300px; margin: 0 auto; }
+h1 { font-size: 2rem; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.mode { display: inline-flex; border: 2px solid var(--accent); border-radius: 999px; overflow: hidden; font-size: 1rem; }
+.mode button { font: inherit; font-weight: 600; padding: 6px 16px; border: 0; background: #fff; color: var(--accent); cursor: pointer; white-space: nowrap; }
+.mode button.on { background: var(--accent); color: #fff; }
+.toc { margin: 6px 0 10px; font-size: 1rem; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.toc a { color: var(--accent); font-weight: 600; }
+section { margin-top: 34px; scroll-margin-top: 8px; }
+h2 { font-size: 1.6rem; border-bottom: 2px solid var(--line); padding-bottom: 4px; }
+
+.pager-wrap { position: sticky; top: 10px; z-index: 5; display: flex; justify-content: flex-end; pointer-events: none; margin-top: -46px; margin-bottom: 8px; }
+.pager { pointer-events: auto; display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--line);
+  border-radius: 999px; padding: 5px 9px; box-shadow: 0 2px 6px rgba(0,0,0,.12); }
+.pager button { font: inherit; font-weight: 600; height: 42px; padding: 0 16px; font-size: 1rem; border-radius: 999px;
+  border: 1px solid var(--line); background: #fff; cursor: pointer; }
+.pager button.next { background: var(--accent); color: #fff; border-color: var(--accent); }
+.pager button:disabled { opacity: .4; cursor: default; }
+.pager button, .pager .counter { white-space: nowrap; flex-shrink: 0; }
+.pager .counter { font-weight: 700; color: var(--muted); min-width: 64px; text-align: center; }
+@media (max-width: 760px) {
+  .pager-wrap { margin-top: 6px; }
+  .pager { gap: 4px; padding: 4px 6px; }
+  .pager button { height: 36px; padding: 0 10px; font-size: .8rem; }
+  .pager .counter { min-width: 44px; font-size: .8rem; }
+}
+
+.legend { font-size: 1.2rem; margin: 14px 0 12px; }
+.legend .intro { color: var(--muted); }
+.vA { color: var(--colA); font-style: italic; font-family: "Times New Roman", serif; font-weight: 700; }
+.vB { color: var(--colB); font-style: italic; font-family: "Times New Roman", serif; font-weight: 700; }
+.op { font-family: "Times New Roman", serif; font-weight: 700; }
+.t { color: var(--t); } .f { color: var(--f); }
+
+table.tt { width: 100%; border-collapse: collapse; font-size: 1.3rem; text-align: center; font-family: "Times New Roman", serif; }
+table.tt th { padding: 4px 18px; border-bottom: 2px solid var(--fg); font-size: 1.6rem; white-space: nowrap; }
+table.tt td { padding: 4px 18px; font-weight: 600; transition: background 1.4s, color 1.4s, opacity 1.4s; }
+table.tt th.ex, table.tt td.ex { font-family: "Segoe UI", Roboto, Arial, sans-serif; font-size: 1.05rem; text-align: left; font-weight: 500; width: 60%; }
+table.tt tr.rest td { color: var(--muted); }
+table.tt td.name { font-family: "Segoe UI", Roboto, Arial, sans-serif; font-size: 1.05rem; text-align: left; font-weight: 500; }
+table.tt .sep { border-left: 2px solid var(--fg); }
+table.tt tr.cur td { background: #fef3c7; }
+table.tt .hid { opacity: 0; }
+table.tt td.r1 { color: var(--t); font-weight: 800; }
+table.tt td.r0 { color: var(--f); font-weight: 800; }
+
+.def { font-size: 1.15rem; margin-top: 28px; padding: 10px 18px; border-left: 4px solid #8b5cf6; background: #f5f3ff;
+  border-radius: 0 6px 6px 0; transition: opacity 1s; }
+.def.hid { opacity: 0; }
+.def p + p { margin-top: 6px; }
+.def .cite { color: var(--muted); font-size: 1rem; }
+.top-nav { margin: 0 0 12px; }
+.top-nav a { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+.top-nav a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="top-nav">
+  <a href="/animaciok">← Vissza az animációkhoz</a>
+</div>
+<h1><span id="title">Logikai műveletek Szotyival</span>
+  <span class="mode"><button id="m-dog" class="on">Szotyival</button><button id="m-phil">Filozófusokkal</button></span>
+</h1>
+<nav class="toc" id="toc"></nav>
+<main id="main"></main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const A = '<span class="vA">A</span>', B = '<span class="vB">B</span>';
+const op = (s) => '<span class="op">' + s + '</span>';
+const val = (v) => v ? '<span class="t">igaz</span>' : '<span class="f">hamis</span>';
+const TA11 = '(Matematika 11. tankönyv, OH-MAT11TA, 46. lecke, ';
+let mode = 'dog';
+
+/* =========================================================
+   Szakaszok. type: 'bin' (kétváltozós), 'neg', 'quant'.
+   A kétváltozós táblák sorrendje a tankönyvi képpel egyezik:
+   (hamis, hamis), (igaz, hamis), (hamis, igaz), (igaz, igaz).
+   ========================================================= */
+const SECTIONS = [
+{ id: 'konjunkcio', title: 'Konjunkció', type: 'bin', sym: '∧', f: (a, b) => a && b,
+  quote: ['„és” művelet (konjunkció): igaz, ha mindkét kijelentés igaz, minden más esetben hamis',
+          'Például: A 7 páratlan szám és a 6 páros szám. (igaz) A 7 páratlan szám és az 1 prímszám. (hamis)'],
+  cite: TA11 + '137. oldal)',
+  dog: { sA: 'Szotyi leül.', sB: 'Szotyi pacsit ad.', sAB: 'Szotyi leül <b>és</b> pacsit ad.',
+    intro: 'Bence akkor ad jutalomfalatot, ha Szotyi leül és pacsit ad.',
+    rows: ['Szotyi nem ül le, és nem ad pacsit. (Nem kap jutalomfalatot.)',
+           'Szotyi leül, de nem ad pacsit. (Nem kap jutalomfalatot.)',
+           'Szotyi nem ül le, de pacsit ad. (Nem kap jutalomfalatot.)',
+           'Szotyi leül, és pacsit ad. (Kap jutalomfalatot.)'],
+    end: 'Szotyi csak akkor kap jutalomfalatot, ha leül, és pacsit is ad.' },
+  phil: { sA: 'X filozófus.', sB: 'X görög.', sAB: 'X filozófus <b>és</b> görög.',
+    intro: 'Az athéni filozófusklubba az léphet be, aki filozófus és görög.',
+    who: ['Napóleon', 'Konfuciusz', 'Leonidász', 'Arisztotelész'],
+    rows: ['Napóleon nem filozófus, és nem görög. (Nem léphet be.)',
+           'Konfuciusz filozófus, de nem görög. (Nem léphet be.)',
+           'Leonidász spártai király: görög, de nem filozófus. (Nem léphet be.)',
+           'Arisztotelész filozófus, és görög. (Beléphet.)'],
+    end: 'Csak az léphet be, aki filozófus, és görög is.' } },
+
+{ id: 'diszjunkcio', title: 'Diszjunkció', type: 'bin', sym: '∨', f: (a, b) => a || b,
+  quote: ['„vagy” művelet, megengedő vagy (diszjunkció): igaz, ha legalább az egyik kijelentés igaz, más esetben hamis',
+          'Például: A 12 osztható 3-mal vagy a 2 prímszám. (igaz) A 6 páratlan szám vagy az 1 prímszám. (hamis)'],
+  cite: TA11 + '137. oldal)',
+  dog: { sA: 'Csönget a postás.', sB: 'Macska megy el az ablak alatt.', sAB: 'Csönget a postás, <b>vagy</b> macska megy el az ablak alatt.',
+    intro: 'Szotyi akkor ugat, ha csönget a postás, vagy macska megy el az ablak alatt.',
+    rows: ['Nem csönget a postás, és macska sem megy el az ablak alatt. (Szotyi nem ugat.)',
+           'Csönget a postás, de macska nem megy el az ablak alatt. (Szotyi ugat.)',
+           'Nem csönget a postás, de macska megy el az ablak alatt. (Szotyi ugat.)',
+           'Csönget a postás, és macska is megy el az ablak alatt. (Szotyi ugat.)'],
+    end: 'Szotyi akkor ugat, ha legalább az egyik dolog megtörténik. Ha mindkettő, akkor is.' },
+  phil: { sA: 'X filozófus.', sB: 'X matematikus.', sAB: 'X filozófus <b>vagy</b> matematikus.',
+    intro: 'Az athéni könyvtárba az mehet be, aki filozófus vagy matematikus.',
+    who: ['Leonidász', 'Szókratész', 'Eukleidész', 'Püthagorasz'],
+    rows: ['Leonidász nem filozófus, és nem matematikus. (Nem mehet be.)',
+           'Szókratész filozófus, de nem matematikus. (Bemehet.)',
+           'Eukleidész matematikus, de nem filozófus. (Bemehet.)',
+           'Püthagorasz filozófus, és matematikus is. (Bemehet.)'],
+    end: 'Az mehet be, akire legalább az egyik igaz. Akire mindkettő, az is.' } },
+
+{ id: 'kizaro-vagy', title: 'Kizáró vagy', type: 'bin', sym: '⊕', f: (a, b) => a !== b,
+  quote: ['„vagy-vagy” művelet, azaz kizáró vagy: igaz, ha a két kijelentés közül kizárólag (pontosan) az egyik igaz, más esetben hamis',
+          'Például: Vagy a 7 páratlan szám, vagy az 1 prímszám. (igaz) Vagy a 12 osztható 3-mal, vagy a 2 prímszám. (hamis)'],
+  cite: TA11 + '137. oldal)',
+  quote2: 'A kizáró vagy (antivalencia, angolul „XOR”) kétváltozós logikai művelet akkor igaz, ha a benne szereplő két tag logikai értéke különböző. Jelölése: P ⊕ Q (P kizáró vagy Q).',
+  cite2: '(Matematika 10. tankönyv, OH-MAT10TB, 62. lecke, 303. oldal)',
+  dog: { sA: 'Hajni sétáltatja Szotyit.', sB: 'Bence sétáltatja Szotyit.', sAB: '<b>Vagy</b> Hajni, <b>vagy</b> Bence sétáltatja Szotyit.',
+    intro: 'Apa szabálya: ma délután vagy Hajni, vagy Bence sétáltatja Szotyit, de csak az egyikük.',
+    rows: ['Hajni sem, Bence sem sétáltatja Szotyit. (A szabály nem teljesül.)',
+           'Hajni sétáltatja Szotyit, Bence nem. (A szabály teljesül.)',
+           'Bence sétáltatja Szotyit, Hajni nem. (A szabály teljesül.)',
+           'Hajni és Bence is sétáltatja Szotyit. (A szabály nem teljesül.)'],
+    end: 'A szabály akkor teljesül, ha pontosan az egyikük sétáltatja Szotyit.' },
+  phil: { sA: 'Platónt kisorsolják.', sB: 'Arisztotelészt kisorsolják.', sAB: '<b>Vagy</b> Platónt, <b>vagy</b> Arisztotelészt sorsolják ki.',
+    intro: 'Athénban egy tisztségre sorsolással választanak: Platón és Arisztotelész közül pontosan egyet kell kisorsolni.',
+    rows: ['Egyiküket sem sorsolják ki. (A sorsolás érvénytelen.)',
+           'Platónt kisorsolják, Arisztotelészt nem. (A sorsolás érvényes.)',
+           'Arisztotelészt kisorsolják, Platónt nem. (A sorsolás érvényes.)',
+           'Mindkettőjüket kisorsolják. (A sorsolás érvénytelen.)'],
+    end: 'A sorsolás akkor érvényes, ha pontosan az egyiküket sorsolják ki.' } },
+
+{ id: 'implikacio', title: 'Implikáció', type: 'bin', sym: '⇒', f: (a, b) => !a || b,
+  quote: ['„ha…, akkor” művelet, következtetés; (implikáció): hamis, ha az előtag igaz és az utótag hamis, minden más esetben igaz',
+          'Egy „ha…, akkor” típusú állítás hamis, ha létezik ellenpélda: van olyan eset, amikor az előtag igaz és az utótag hamis (így a következtetés nem teljesül).'],
+  cite: TA11 + '138. oldal)',
+  dog: { sA: 'Süt a nap.', sB: 'Hajni elviszi Szotyit sétálni.', sAB: '<b>Ha</b> süt a nap, <b>akkor</b> Hajni elviszi Szotyit sétálni.',
+    intro: 'Hajni megígéri: „Ha süt a nap, akkor elviszem Szotyit sétálni.”',
+    rows: ['Nem süt a nap, és Hajni nem viszi el Szotyit sétálni. (Hajni nem szegte meg az ígéretét.)',
+           'Süt a nap, de Hajni nem viszi el Szotyit sétálni. (Hajni megszegte az ígéretét.)',
+           'Nem süt a nap, Hajni mégis elviszi Szotyit sétálni. (Hajni nem szegte meg az ígéretét.)',
+           'Süt a nap, és Hajni elviszi Szotyit sétálni. (Hajni betartotta az ígéretét.)'],
+    end: 'Hajni csak akkor szegte meg az ígéretét, ha süt a nap, de nem viszi el Szotyit sétálni.' },
+  phil: { sA: 'X görög.', sB: 'X filozófus.', sAB: '<b>Ha</b> X görög, <b>akkor</b> X filozófus.',
+    intro: 'Egy athéni piaci árus azt állítja: „Ha valaki görög, akkor filozófus.” Nézzük meg négy emberre!',
+    who: ['Napóleon', 'Leonidász', 'Konfuciusz', 'Arisztotelész'],
+    rows: ['Napóleon nem görög, és nem filozófus. (Nem cáfolja az állítást.)',
+           'Leonidász görög, de nem filozófus. (Ellenpélda: az állítás hamis.)',
+           'Konfuciusz nem görög, de filozófus. (Nem cáfolja az állítást.)',
+           'Arisztotelész görög, és filozófus. (Nem cáfolja az állítást.)'],
+    end: 'Leonidász ellenpélda, ezért az árus állítása hamis.' } },
+
+{ id: 'ekvivalencia', title: 'Ekvivalencia', type: 'bin', sym: '⇔', f: (a, b) => a === b,
+  quote: ['„akkor és csak akkor” művelet (ekvivalencia): akkor igaz, ha a két kijelentés (előtag és utótag) logikai értéke megegyezik, más esetekben hamis',
+          'Például: Egy autó akkor és csak akkor Ferrari, ha az olasz Ferrari-gyárban gyártották. (igaz)'],
+  cite: TA11 + '138. oldal)',
+  dog: { sA: 'Bence hazaér.', sB: 'Szotyi csóválja a farkát.', sAB: 'Szotyi <b>akkor és csak akkor</b> csóválja a farkát, ha Bence hazaér.',
+    intro: 'Hajni azt mondja: „Szotyi akkor és csak akkor csóválja a farkát, ha Bence hazaér.”',
+    rows: ['Bence nem ér haza, és Szotyi nem csóválja a farkát. (Az állítás igaz.)',
+           'Bence hazaér, de Szotyi nem csóválja a farkát. (Az állítás hamis.)',
+           'Bence nem ér haza, Szotyi mégis csóválja a farkát. (Az állítás hamis.)',
+           'Bence hazaér, és Szotyi csóválja a farkát. (Az állítás igaz.)'],
+    end: 'Az állítás akkor igaz, ha a két kijelentés egyszerre igaz, vagy egyszerre hamis.' },
+  phil: { sA: 'X athéni polgár.', sB: 'X szavaz a népgyűlésen.', sAB: 'X <b>akkor és csak akkor</b> szavaz a népgyűlésen, ha athéni polgár.',
+    intro: 'Az athéni szabály: „A népgyűlésen akkor és csak akkor szavazhat valaki, ha athéni polgár.”',
+    who: ['Konfuciusz', 'Szókratész', 'Arisztotelész', 'Periklész'],
+    rows: ['Konfuciusz nem athéni polgár, és nem szavaz. (Rendben van.)',
+           'Szókratész athéni polgár, de nem szavaz. (Nem felel meg a szabálynak.)',
+           'Arisztotelész nem athéni polgár, mégis szavaz. (Nem felel meg a szabálynak.)',
+           'Periklész athéni polgár, és szavaz. (Rendben van.)'],
+    end: 'A szabály akkor teljesül, ha a két kijelentés egyszerre igaz, vagy egyszerre hamis.' } },
+
+{ id: 'negacio', title: 'Negáció', type: 'neg',
+  quote: ['„nem” művelet, vagyis tagadás (negáció): igaz, ha az eredeti állítás hamis, hamis, ha az eredeti állítás igaz',
+          'Például: A 6 páros szám. (igaz) tagadása: (hamis) Nem igaz, hogy a 6 páros szám. A 6 nem páros szám. A 6 páratlan szám.'],
+  cite: TA11 + '137. oldal)',
+  dog: { sA: 'Szotyi éhes.', sN: 'Szotyi <b>nem</b> éhes.',
+    intro: 'Az állítás tagadása az ellenkezőjét mondja.',
+    rows: ['Szotyi éppen most evett. (Az A hamis, a tagadása igaz.)',
+           'Szotyi reggel óta nem evett. (Az A igaz, a tagadása hamis.)'],
+    end: 'Az állításnak és a tagadásának mindig ellentétes a logikai értéke.' },
+  phil: { sA: 'X görög.', sN: 'X <b>nem</b> görög.',
+    intro: 'Az állítás tagadása az ellenkezőjét mondja.',
+    who: ['Konfuciusz', 'Arisztotelész'],
+    rows: ['Konfuciusz kínai. (Az A hamis, a tagadása igaz.)',
+           'Arisztotelész görög. (Az A igaz, a tagadása hamis.)'],
+    end: 'Az állításnak és a tagadásának mindig ellentétes a logikai értéke.' } },
+
+{ id: 'univerzalis', title: 'Univerzális kvantor', type: 'quant', q: '∀',
+  quote: ['A „minden” (a logikai jele: ∀, fordított nyomtatott A) […]',
+          'Ha egy kijelentés az alaphalmaz minden eleméről állít valamit, akkor az csak akkor igaz, ha kivétel nélkül minden elemre igaz. Ha találunk akár csak egyetlen elemet, amire az állítás hamis (létezik olyan elem, amire nem igaz), akkor a teljes állítás hamis.'],
+  cite: '(Matematika 12. tankönyv, OH-MAT12TB, 2. lecke, 19. oldal)',
+  dog: { head: 'Nap', prop: 'Kap falatot?',
+    stmt: 'Szotyi a héten <b>minden</b> nap kap jutalomfalatot.', formal: '∀ nap a héten: Szotyi kap jutalomfalatot.',
+    intro: 'Bence azt mondja, hogy a héten minden nap adott Szotyinak jutalomfalatot. Nézzük végig a napokat!',
+    items: [['hétfő', 1, 'Hétfőn Szotyi kapott jutalomfalatot. (igaz)'],
+            ['kedd', 1, 'Kedden Szotyi kapott jutalomfalatot. (igaz)'],
+            ['szerda', 1, 'Szerdán Szotyi kapott jutalomfalatot. (igaz)'],
+            ['csütörtök', 0, 'Csütörtökön Szotyi nem kapott jutalomfalatot. (hamis: ellenpélda)']],
+    rest: ['péntek', 'szombat', 'vasárnap'],
+    end: 'Találtunk egy napot, amikor Szotyi nem kapott jutalomfalatot, ezért az állítás hamis. A többi napot már nem is kell megnézni.' },
+  phil: { head: 'Filozófus', prop: 'Halandó?',
+    stmt: '<b>Minden</b> görög filozófus halandó.', formal: '∀ görög filozófus: halandó.',
+    intro: 'Arisztotelész klasszikus példája: „Minden ember halandó.” Nézzük meg a görög filozófusokra!',
+    items: [['Thalész', 1, 'Thalész halandó. (igaz)'],
+            ['Szókratész', 1, 'Szókratész halandó. (igaz)'],
+            ['Platón', 1, 'Platón halandó. (igaz)'],
+            ['Arisztotelész', 1, 'Arisztotelész halandó. (igaz)']],
+    rest: [],
+    end: 'Kivétel nélkül mindegyikre igaz, ezért az állítás igaz. Mivel Arisztotelész görög filozófus, ő is halandó.' } },
+
+{ id: 'egzisztencialis', title: 'Egzisztenciális kvantor', type: 'quant', q: '∃',
+  quote: ['A „létezik” (logikai jele ∃, fordított nyomtatott E) […]',
+          'Minden ember halandó. Van olyan ember, aki halandó. Ezer ember halandó. Az elsőben az univerzális kvantort (∀), a másodikban az egzisztenciális kvantort (∃), a harmadikban pedig egy numerikus kvantort (ezer) használtunk.'],
+  cite: '(Matematika 12. tankönyv, OH-MAT12TB, 2. lecke, 19. oldal)',
+  dog: { head: 'Nap', prop: 'Hajni sétáltat?',
+    stmt: '<b>Van olyan</b> nap a héten, amikor Hajni sétáltatja Szotyit.', formal: '∃ nap a héten: Hajni sétáltatja Szotyit.',
+    intro: 'Igaz-e, hogy a héten van olyan nap, amikor Hajni sétáltatja Szotyit? Nézzük végig a napokat!',
+    items: [['hétfő', 0, 'Hétfőn Bence sétáltatta Szotyit. (hamis)'],
+            ['kedd', 0, 'Kedden apa sétáltatta Szotyit. (hamis)'],
+            ['szerda', 1, 'Szerdán Hajni sétáltatta Szotyit. (igaz: találtunk egy ilyen napot)']],
+    rest: ['csütörtök', 'péntek', 'szombat', 'vasárnap'],
+    end: 'Találtunk egy napot, amikor Hajni sétáltatta Szotyit, ezért az állítás igaz. A többi napot már nem kell megnézni.' },
+  phil: { head: 'Filozófus', prop: 'Matematikus?',
+    stmt: '<b>Van olyan</b> görög filozófus, aki matematikus is.', formal: '∃ görög filozófus: matematikus.',
+    intro: 'Igaz-e, hogy van olyan görög filozófus, aki matematikus is? Nézzük végig!',
+    items: [['Diogenész', 0, 'Diogenész nem matematikus. (hamis)'],
+            ['Szókratész', 0, 'Szókratész nem matematikus. (hamis)'],
+            ['Püthagorasz', 1, 'Püthagorasz matematikus is. (igaz: találtunk egy ilyet)']],
+    rest: ['Platón', 'Arisztotelész'],
+    end: 'Találtunk egy ilyen filozófust, ezért az állítás igaz. Elég egyetlen példa.' } }
+];
+
+/* ---------- DOM felépítése ---------- */
+const BIN_ROWS = [[0, 0], [1, 0], [0, 1], [1, 1]];
+function quoteHTML(s) {
+  let h = '<blockquote class="def hid"><p>' + s.quote.join('<br>') + '<br><span class="cite">' + s.cite + '</span></p>';
+  if (s.quote2) h += '<p>' + s.quote2 + '<br><span class="cite">' + s.cite2 + '</span></p>';
+  return h + '</blockquote>';
+}
+function build(s) {
+  const sec = document.createElement('section');
+  sec.id = s.id;
+  let head;
+  if (s.type === 'bin') head = '<th class="vA">A</th><th class="vB">B</th><th class="sep">' + A + ' ' + op(s.sym) + ' ' + B + '</th>';
+  else if (s.type === 'neg') head = '<th class="vA">A</th><th class="sep">' + op('¬') + A + '</th>';
+  else head = '<th class="qh"></th><th class="sep qp"></th>';
+  sec.innerHTML = '<h2>' + s.title + '</h2>' +
+    '<div class="pager-wrap"><div class="pager"><button class="prev">◀ Vissza</button><span class="counter"></span>' +
+    '<button class="next">Előre ▶</button><button class="reset">↺ Előlről</button></div></div>' +
+    '<p class="legend"></p>' +
+    '<table class="tt"><thead><tr>' + head + '<th class="sep ex">Mi történik?</th></tr></thead><tbody></tbody></table>' +
+    quoteHTML(s);
+  $('main').appendChild(sec);
+  $('toc').insertAdjacentHTML('beforeend', '<a href="#' + s.id + '">' + s.title + '</a>');
+  s.root = sec; s.i = 0;
+  s.q = (c) => sec.querySelector(c);
+  s.q('.prev').onclick = () => go(s, s.i - 1);
+  s.q('.next').onclick = () => go(s, s.i + 1);
+  s.q('.reset').onclick = () => go(s, 0);
+}
+
+/* ---------- lépésszám és megjelenítés ---------- */
+function rowCount(s) { return s.type === 'bin' ? 4 : s.type === 'neg' ? 2 : s[mode].items.length; }
+function nSteps(s) { return rowCount(s) + 2; }
+const res = (v, shown) => '<td class="sep r' + (shown ? (v ? ' r1' : ' r0') : ' hid') + '">' + (v ? 'igaz' : 'hamis') + '</td>';
+const exCell = (t, shown) => '<td class="sep ex' + (shown ? '' : ' hid') + '">' + t + '</td>';
+function render(s) {
+  const d = s[mode], i = s.i, last = i === nSteps(s) - 1;
+  const r = i >= 1 && i <= rowCount(s) ? i - 1 : null;
+  const shown = (k) => last || (r !== null && k <= r);
+  const sep = ' &nbsp;·&nbsp; ';
+  let legend, rows;
+  if (s.type === 'bin') {
+    legend = A + ': ' + d.sA + sep + B + ': ' + d.sB + sep + A + ' ' + op(s.sym) + ' ' + B + ': ' + d.sAB;
+    rows = BIN_ROWS.map(([a, b], k) => '<tr' + (k === r ? ' class="cur"' : '') + '><td>' + val(a) + '</td><td>' + val(b) + '</td>' +
+      res(s.f(!!a, !!b), shown(k)) + exCell(d.rows[k], shown(k)) + '</tr>');
+  } else if (s.type === 'neg') {
+    legend = A + ': ' + d.sA + sep + op('¬') + A + ': ' + d.sN;
+    rows = [0, 1].map((a, k) => '<tr' + (k === r ? ' class="cur"' : '') + '><td>' + val(a) + '</td>' +
+      res(!a, shown(k)) + exCell(d.rows[k], shown(k)) + '</tr>');
+  } else {
+    legend = d.stmt + sep + '<span class="op">' + d.formal + '</span>';
+    s.q('.qh').textContent = d.head;
+    s.q('.qp').textContent = d.prop;
+    rows = d.items.map(([name, v, t], k) => '<tr' + (k === r ? ' class="cur"' : '') + '><td class="name">' + name + '</td>' +
+      res(v, shown(k)) + exCell(t, shown(k)) + '</tr>')
+      .concat(d.rest.map((name) => '<tr class="rest"><td class="name">' + name + '</td><td class="sep">–</td><td class="sep ex"></td></tr>'));
+  }
+  s.q('.legend').innerHTML = legend + '<br><span class="intro">' + (last ? d.end : d.intro) + '</span>';
+  s.q('tbody').innerHTML = rows.join('');
+  s.q('.def').classList.toggle('hid', !last);
+}
+function go(s, k) {
+  const n = nSteps(s);
+  s.i = Math.max(0, Math.min(n - 1, k));
+  s.q('.prev').disabled = s.i === 0;
+  s.q('.next').disabled = s.i === n - 1;
+  s.q('.counter').textContent = (s.i + 1) + ' / ' + n;
+  render(s);
+}
+SECTIONS.forEach((s) => { build(s); go(s, 0); });
+
+/* ---------- billentyűzet: a képernyőn látható szakasz lép ---------- */
+function visibleSection() {
+  let best = null, area = 0;
+  for (const s of SECTIONS) {
+    const r = s.root.getBoundingClientRect();
+    const a = Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, 0));
+    if (a > area) { area = a; best = s; }
+  }
+  return best;
+}
+document.addEventListener('keydown', (e) => {
+  const s = visibleSection(); if (!s) return;
+  if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); go(s, s.i + 1); }
+  else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); go(s, s.i - 1); }
+  else if (e.key === 'Home') { e.preventDefault(); go(s, 0); }
+});
+
+/* ---------- üzemmód ---------- */
+function setMode(m) {
+  mode = m;
+  $('m-dog').classList.toggle('on', m === 'dog');
+  $('m-phil').classList.toggle('on', m === 'phil');
+  $('title').textContent = m === 'dog' ? 'Logikai műveletek Szotyival' : 'Logikai műveletek filozófusokkal';
+  SECTIONS.forEach((s) => go(s, s.i));
+}
+$('m-dog').onclick = () => setMode('dog');
+$('m-phil').onclick = () => setMode('phil');
+</script>
+</body>
+</html>
