@@ -356,7 +356,7 @@ table.matrix-table tr:last-child td { border-bottom: none; }
       </div>
       <div class="panel">
         <h3>A tankönyv szövege</h3>
-        <p class="book">„A szótár elempárok tárolására szolgál, a pár első eleme a kulcs, a második eleme az érték. […] Pythonban a szótár a behelyezés sorrendjében tárolja az elemeket, és a legtöbb esetben nem használjuk ki az ebből adódó lehetőségeket, hanem egyszerűen kulcsuk szerint hivatkozunk a szótár elemeire. A szótárban minden kulcsnak egyedinek kell lennie. Ezért olyan kulcsot, ami már szerepel a szótárban, nem lehet felvenni, az ilyen kulcsú elemnek értéket adva felülírjuk az eredeti értéket.”<span class="src">Okosgyűjtemény 11–12 (emelt szint), 08.09; a példa a lecke szotar1.py programjának gyümölcsei (kJ)</span></p>
+        <p class="book">„A szótár elempárok tárolására szolgál, a pár első eleme a kulcs, a második eleme az érték. […] Pythonban a szótár a behelyezés sorrendjében tárolja az elemeket, és a legtöbb esetben nem használjuk ki az ebből adódó lehetőségeket, hanem egyszerűen kulcsuk szerint hivatkozunk a szótár elemeire. A szótárban minden kulcsnak egyedinek kell lennie. Ezért olyan kulcsot, ami már szerepel a szótárban, nem lehet felvenni, az ilyen kulcsú elemnek értéket adva felülírjuk az eredeti értéket.”<span class="src">Okosgyűjtemény 11–12 (emelt szint), 08.09; a példa a lecke szotar1.py programjának gyümölcsei</span></p>
       </div>
     </div>
   </div>
@@ -1178,14 +1178,20 @@ window.addEventListener('DOMContentLoaded', () => {
       "print(gyümölcsök['dinnye'])",
       "print(gyümölcsök.get('dinnye', 0))",
       "del gyümölcsök['szőlő']",
-      "for gyümölcs, kj in gyümölcsök.items():",
-      "    print(f'{gyümölcs}: {kj} kJ')"
+      "",
+      "# végigmehetünk a kulcs–érték párokon",
+      "for kulcs, érték in gyümölcsök.items():",
+      "    print(f'{kulcs}: {érték} Ft')",
+      "",
+      "# vagy végigmehetünk csak a kulcsokon is",
+      "for kulcs in gyümölcsök:",
+      "    print(f'{kulcs}: {gyümölcsök[kulcs]}')"
     ]);
     const al = ["'alma'", 130], an = ["'ananász'", 223], ba = ["'banán'", 441], sz = ["'szőlő'", 328];
     const al2 = ["'alma'", 135], ko = ["'körte'", 200];
     const S = [
       { code: [0, 1], rows: [al, an, ba, sz], res: 'len(gyümölcsök) = 4',
-        cap: 'A szótár elempárokat tárol: bal oldalon a kulcs (lila), jobb oldalon a hozzá tartozó érték (kék). Négy gyümölcs energiatartalma kJ-ban.' },
+        cap: 'A szótár elempárokat tárol: bal oldalon a kulcs (lila), jobb oldalon a hozzá tartozó érték (kék). Négy gyümölcs ára forintban.' },
       { code: [2], rows: [al, an, [...ba, 'r-hl'], sz], res: '441',
         cap: "Nem számindexszel, hanem a kulcs szerint hivatkozunk az elemre: gyümölcsök['banán'] értéke 441. A gyümölcsök[0] hibát adna, mert nincs 0 kulcs." },
       { code: [3], rows: [al, an, ba, sz, ["'körte'", '?', 'r-ghost']], res: 'False',
@@ -1200,8 +1206,10 @@ window.addEventListener('DOMContentLoaded', () => {
         cap: 'A get(kulcs, alapérték) nem ad hibát: ha nincs ilyen kulcs, az alapértéket adja vissza (itt 0), és a szótár nem változik, a dinnye nem kerül bele (szaggatott).' },
       { code: [8], rows: [al2, an, ba, [...sz, 'r-gone'], ko], res: 'len(gyümölcsök) = 4',
         cap: "del gyümölcsök['szőlő']: a kulccsal együtt az érték is törlődik (piros). A gyümölcsök.pop('szőlő') ugyanezt teszi, és visszaadja a törölt értéket (328)." },
-      { code: [9, 10], rows: [[...al2, 'r-seq'], [...an, 'r-seq'], [...ba, 'r-seq'], [...ko, 'r-seq']], res: 'alma: 135 kJ\nananász: 223 kJ\nbanán: 441 kJ\nkörte: 200 kJ',
-        cap: 'Bejárás: az items() a (kulcs, érték) párokat adja, a beszúrás sorrendjében. A for kulcs in gyümölcsök csak a kulcsokat, a gyümölcsök.values() csak az értékeket járja be.' }
+      { code: [10, 11, 12], rows: [[...al2, 'r-seq'], [...an, 'r-seq'], [...ba, 'r-seq'], [...ko, 'r-seq']], res: 'alma: 135 Ft\nananász: 223 Ft\nbanán: 441 Ft\nkörte: 200 Ft',
+        cap: 'Bejárás: az items() a (kulcs, érték) párokat adja, a beszúrás sorrendjében. A gyümölcsök.values() csak az értékeket járja be.' },
+      { code: [14, 15, 16], rows: [[...al2, 'r-seq'], [...an, 'r-seq'], [...ba, 'r-seq'], [...ko, 'r-seq']], res: 'alma: 135\nananász: 223\nbanán: 441\nkörte: 200',
+        cap: 'Vagy végigmehetünk csak a kulcsokon is: a for kulcs in gyümölcsök a kulcsokat járja be, az értéket pedig a kulcs szerint kérjük le: gyümölcsök[kulcs].' }
     ];
     makeStepper('ds-dict', S.length, i => {
       const s = S[i];
