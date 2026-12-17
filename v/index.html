@@ -31,6 +31,12 @@
   /* Tartalék gomb, ha a böngésző nem váltott (vagy kiléptünk) teljes képernyőből. */
   #tk { position: fixed; top: 10px; right: 10px; z-index: 2; display: none; padding: 8px 12px; font-size: 16px; opacity: .85; }
   body.vetit:not(.teljes) #tk { display: block; }
+  /* Szünet (szóköz): a fedőréteg tartja magánál a billentyűket, a sarokban kis jel. */
+  #fed { position: fixed; inset: 0; z-index: 1; display: none; outline: none; }
+  body.vetit #fed { display: block; }
+  #all { position: fixed; right: 8px; bottom: 6px; z-index: 2; display: none; font-size: 14px; color: #fff;
+         opacity: .45; pointer-events: none; }
+  body.vetit.all #all { display: block; }
 </style>
 </head>
 <body>
@@ -42,6 +48,8 @@
   <button id="felejt" type="button">Másik jelszó</button>
 </form>
 <iframe id="kep" title="Vetítés" allow="autoplay; fullscreen"></iframe>
+<div id="fed" tabindex="-1"></div>
+<div id="all">❚❚</div>
 <button id="tk" type="button">Teljes képernyő</button>
 <script>
 const DATA = {"salt":"6mEPb2IrnyTumg2QrPGQ+Q==","iv":"bJg1N7FwihNZPYs8","it":600000,"ct":"5SBBCZ8jELhYI+wPnukMdbtjG6mPGQRQxCEMa2o1Nr6K9ILdSxQvtJ9qxtIBsbwnYRzKyWjwNi9xDMBXwhqoj6hPJRHlUoiNzrWjYnKbacGqqE+8LwUgTD8B8f8gjyAO7lXQGmEp23oBDOHCyU6xs1KTEWL9MnHH69aw"};
@@ -79,6 +87,23 @@ document.addEventListener('fullscreenchange', () =>
 document.getElementById('tk').addEventListener('click', () =>
   document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }).catch(() => {}));
 
+// Szóköz: a kép megáll, újra szóköz: élő. A VDO.Ninja saját iframe-parancsa (bitrate 0 = videó
+// szünet, -1 = vissza).
+const fed = document.getElementById('fed');
+function fokusz() {
+  if (!document.body.classList.contains('vetit')) return;
+  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  fed.focus();
+}
+document.addEventListener('keydown', e => {
+  if (e.code !== 'Space' || e.repeat || !document.body.classList.contains('vetit')) return;
+  e.preventDefault();
+  const all = document.body.classList.toggle('all');
+  document.getElementById('kep').contentWindow.postMessage({ bitrate: all ? 0 : -1 }, '*');
+});
+document.addEventListener('fullscreenchange', fokusz);
+document.getElementById('tk').addEventListener('click', () => setTimeout(fokusz));
+
 document.getElementById('f').addEventListener('submit', async e => {
   e.preventDefault();
   const go = document.getElementById('go'), msg = document.getElementById('msg'), pw = document.getElementById('pw');
@@ -90,6 +115,7 @@ document.getElementById('f').addEventListener('submit', async e => {
     localStorage.setItem(TAROLT, pw.value);
     document.getElementById('kep').src = link;
     document.body.classList.add('vetit');
+    fokusz();
   } catch {
     await tk;
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
