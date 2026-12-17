@@ -1185,7 +1185,7 @@ window.addEventListener('DOMContentLoaded', () => {
       "",
       "# vagy végigmehetünk csak a kulcsokon is",
       "for kulcs in gyümölcsök:",
-      "    print(f'{kulcs}: {gyümölcsök[kulcs]}')"
+      "    print(f'{kulcs}: {gyümölcsök[kulcs]} Ft')"
     ]);
     const al = ["'alma'", 130], an = ["'ananász'", 223], ba = ["'banán'", 441], sz = ["'szőlő'", 328];
     const al2 = ["'alma'", 135], ko = ["'körte'", 200];
@@ -1208,7 +1208,7 @@ window.addEventListener('DOMContentLoaded', () => {
         cap: "del gyümölcsök['szőlő']: a kulccsal együtt az érték is törlődik (piros). A gyümölcsök.pop('szőlő') ugyanezt teszi, és visszaadja a törölt értéket (328)." },
       { code: [10, 11, 12], rows: [[...al2, 'r-seq'], [...an, 'r-seq'], [...ba, 'r-seq'], [...ko, 'r-seq']], res: 'alma: 135 Ft\nananász: 223 Ft\nbanán: 441 Ft\nkörte: 200 Ft',
         cap: 'Bejárás: az items() a (kulcs, érték) párokat adja, a beszúrás sorrendjében. A gyümölcsök.values() csak az értékeket járja be.' },
-      { code: [14, 15, 16], rows: [[...al2, 'r-seq'], [...an, 'r-seq'], [...ba, 'r-seq'], [...ko, 'r-seq']], res: 'alma: 135\nananász: 223\nbanán: 441\nkörte: 200',
+      { code: [14, 15, 16], rows: [[...al2, 'r-seq'], [...an, 'r-seq'], [...ba, 'r-seq'], [...ko, 'r-seq']], res: 'alma: 135 Ft\nananász: 223 Ft\nbanán: 441 Ft\nkörte: 200 Ft',
         cap: 'Vagy végigmehetünk csak a kulcsokon is: a for kulcs in gyümölcsök a kulcsokat járja be, az értéket pedig a kulcs szerint kérjük le: gyümölcsök[kulcs].' }
     ];
     makeStepper('ds-dict', S.length, i => {
